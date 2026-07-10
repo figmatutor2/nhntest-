@@ -108,3 +108,7 @@
 | `/new-component`  | 명세 확정 → 토큰/컴포넌트 재사용 → surgical 구현 → 검증 위임 | `component-builder` |
 | `/sync-tokens`    | 값 분류 → Figma 변수 확인 → 토큰 파일만 편집 → 매핑 표 | `token-guardian` |
 | `/review-design`  | 6개 게이트(하드코딩0·토큰·범위·빌드·a11y·스크린샷) 점검 → PASS/FAIL | `design-reviewer` |
+
+## 문서 양식
+
+디스크립션/화면설계서 요청 시 `docs/description-template.md` 양식을 따른다.
