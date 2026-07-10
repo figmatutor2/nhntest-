@@ -110,3 +110,40 @@ export const Matrix: Story = {
     </div>
   ),
 };
+
+const VARIANTS = ["primary", "secondary", "tertiary"] as const;
+const SIZES = ["sm", "md", "lg"] as const;
+
+/**
+ * size(sm·md·lg) × variant(primary·secondary·tertiary) 전체 그리드.
+ * 열=size, 행=variant. Figma 원본 node 106-4623 배치와 한눈에 대조 가능.
+ */
+export const SizeVariantGrid: Story = {
+  render: () => (
+    <div className="inline-grid grid-cols-3 items-center gap-16">
+      {VARIANTS.flatMap((variant) =>
+        SIZES.map((size) => (
+          <Button key={`${variant}-${size}`} variant={variant} size={size}>
+            버튼
+          </Button>
+        )),
+      )}
+    </div>
+  ),
+};
+
+/**
+ * min-width 작동 확인 — 2글자 짧은 레이블("다음")이어도
+ * md(min-w-47)·lg(min-w-86)는 최소 너비를 유지한다. sm은 min-width 없이 콘텐츠에 hug.
+ */
+export const MinWidthShortLabel: Story = {
+  render: () => (
+    <div className="flex items-center gap-16">
+      {SIZES.map((size) => (
+        <Button key={size} variant="primary" size={size}>
+          다음
+        </Button>
+      ))}
+    </div>
+  ),
+};

@@ -74,19 +74,23 @@ export const CustomContent: Story = {
 /*
  * 뷰포트 고정 스토리 — 폭이 바뀌어도 좌측 링크 그룹은 왼쪽 끝, 우측 저작권은
  * 오른쪽 끝에 양끝 정렬(justify-between)로 고정됨을 확인한다(layout-components.md 규칙4).
+ * `tags: ["!dev"]`로 사이드바 목차에서는 숨기고 Docs 페이지에만 노출한다.
  */
 
 /** 1920 폭 뷰포트 — 양끝 정렬 유지 확인. */
 export const Viewport1920: Story = {
+  tags: ["!dev"],
   parameters: { viewport: { defaultViewport: "w1920" } },
 };
 
 /** 1440 폭 뷰포트 — 양끝 정렬 유지 확인. */
 export const Viewport1440: Story = {
+  tags: ["!dev"],
   parameters: { viewport: { defaultViewport: "w1440" } },
 };
 
 /** 1024 폭 뷰포트 — 양끝 정렬 유지 확인. */
 export const Viewport1024: Story = {
+  tags: ["!dev"],
   parameters: { viewport: { defaultViewport: "w1024" } },
 };

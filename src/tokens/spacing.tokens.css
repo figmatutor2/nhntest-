@@ -24,5 +24,11 @@
   --spacing-30: 30px;
   --spacing-32: 32px;
   --spacing-40: 40px;
+  /* 비그리드 raw 값 — Figma "Button"(node 106:4623) 프레임 min-width에서 직접 유래. 8그리드 스케일 아님. */
+  --spacing-47: 47px;
   --spacing-50: 50px;
+  /* Topbar 행 높이 — ResourceTopbar(logo/tab/menu) + 조립 Topbar 4개 파츠에서 반복되는 하드코딩 60px를 토큰으로 승격.
+     Figma spacing 컬렉션(node 155:5240)에 scale/60 변수는 없음(raw 프레임 높이). 8그리드 스케일 아님. */
+  --spacing-60: 60px;
+  --spacing-86: 86px;
 }

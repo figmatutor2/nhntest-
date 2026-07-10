@@ -26,9 +26,10 @@
  *  레이블 Body 13 R                 → type-caption-base (sm·md)
  *         Button lg 15 R            → type-button-lg    (lg)
  *  아이콘 size-20, 색은 currentColor 상속(레이블 색과 동일) → <Icon> 기본 크기
+ *  최소너비 Figma min-width md 47 / lg 86 → min-w-47 / min-w-86 (sm은 min-width 없음)
  *
  * raw hex/px/rgb/arbitrary 미사용 — 모든 시각 값은 src/tokens 토큰 유틸리티만 참조.
- * min-width(Figma 비그리드 값)는 기본 콘텐츠가 이미 초과하므로 토큰 오염을 피해 생략.
+ * 좌우 패딩(px-8/12/13)은 아이콘 유무와 무관하게 항상 유지되고, min-width가 짧은 레이블에도 최소 너비를 보장한다.
  */
 
 import type { ButtonHTMLAttributes, ReactNode } from "react";
@@ -42,8 +43,8 @@ export type ButtonSize = "sm" | "md" | "lg";
 /** 크기별 높이·여백·간격 유틸리티. */
 const SIZE: Record<ButtonSize, string> = {
   sm: "h-24 gap-1 px-8 py-4",
-  md: "h-32 gap-1 px-12 py-6",
-  lg: "h-40 gap-2 px-13 py-11",
+  md: "h-32 gap-1 px-12 py-6 min-w-47",
+  lg: "h-40 gap-2 px-13 py-11 min-w-86",
 };
 
 /** 크기별 레이블 타이포 유틸리티. */
