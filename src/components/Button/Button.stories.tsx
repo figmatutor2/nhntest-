@@ -5,7 +5,7 @@ import { Button } from "./Button";
  * NHN 디자인시스템 버튼 (Figma node 106-4623).
  * 축: size(sm·md·lg) × variant(primary·secondary·tertiary) × state(default·hover·disabled).
  * hover 는 실제 `:hover` 상호작용으로 확인, disabled 는 네이티브 속성으로 구동한다.
- * 모든 시각 값은 토큰 유틸리티(bg-fill-*, text-*, border-*, rounded-2, h-*, px-*/py-*,
+ * 모든 시각 값은 토큰 유틸리티(bg-fill-*, text-*, border-*, rounded-2, h-*, px-* py-*,
  * type-caption-base / type-button-lg)로만 표현된다.
  */
 const meta: Meta<typeof Button> = {
