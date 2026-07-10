@@ -60,19 +60,23 @@ export const CustomTabs: Story = {
 /*
  * 뷰포트 고정 스토리 — 폭이 바뀌어도 좌측 그룹은 왼쪽 끝, 우측 메뉴는 오른쪽 끝에
  * justify-between으로 고정되고 가운데(bg-subtle)만 신축됨을 확인한다(layout-components.md 규칙4).
+ * `tags: ["!dev"]`로 사이드바 목록에서는 제외하고 Docs 페이지에만 노출한다.
  */
 
 /** 1920 폭 — 양끝 정렬 유지 확인. */
 export const Viewport1920: Story = {
+  tags: ["!dev"],
   parameters: { viewport: { defaultViewport: "w1920" } },
 };
 
 /** 1440 폭 — 양끝 정렬 유지 확인. */
 export const Viewport1440: Story = {
+  tags: ["!dev"],
   parameters: { viewport: { defaultViewport: "w1440" } },
 };
 
 /** 1024 폭 — 양끝 정렬 유지 확인. */
 export const Viewport1024: Story = {
+  tags: ["!dev"],
   parameters: { viewport: { defaultViewport: "w1024" } },
 };
