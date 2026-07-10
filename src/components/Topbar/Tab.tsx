@@ -15,11 +15,11 @@ import { Icon, type IconName } from "../icons/Icon";
  *
  * 토큰 매핑:
  *  - 배경 bg/subtle → `bg-bg-subtle`, 칩 배경 fill/muted → `bg-fill-muted`
- *  - 기본 텍스트/아이콘 text·icon/default(#222) → `text-text-default`(아이콘은 currentColor 상속)
- *  - hover text/primary·icon/accent(#125de6) → `hover:text-text-primary`
- *  - 높이 60 → `h-60`, 내부 여백 scale/20 → `px-20`, 간격 scale/8 → `gap-8`, scale/1 → `gap-1`
- *  - 칩: 라운드 radius/18 → `rounded-18`, 높이 32 → `h-32`, 여백 scale/10·6 → `pl-10 pr-6`
- *  - 라벨 14px → `type-body-small`, 칩 라벨 13px → `type-caption-base`
+ *  - 기본 텍스트/아이콘 text·icon/default → `text-text-default`(아이콘은 currentColor 상속)
+ *  - hover text/primary·icon/accent → `hover:text-text-primary`
+ *  - 높이 → `h-60`, 내부 여백 scale/20 → `px-20`, 간격 scale/8 → `gap-8`, scale/1 → `gap-1`
+ *  - 칩: 라운드 radius/18 → `rounded-18`, 높이 scale/32 → `h-32`, 여백 scale/10·6 → `pl-10 pr-6`
+ *  - 라벨 size/14 → `type-body-small`, 칩 라벨 size/13 → `type-caption-base`
  *
  * 폭(Figma 270/130/100)은 spacing 토큰이 없어 고정하지 않고 내용 크기(hug)로 둔다.
  * (Topbar 안에서 반응형으로 신축; raw px/arbitrary 폭 금지.)

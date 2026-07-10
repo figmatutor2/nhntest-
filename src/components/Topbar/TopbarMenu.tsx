@@ -5,12 +5,12 @@ import { Divider } from "../Divider/Divider";
  * 출처: Figma "NHN 실습 디자인시스템" node 135-5843 (ResourceTopbar/menu).
  *
  * 항목 사이 구분선은 범용 `Divider`(orientation=vertical)를 재사용한다.
- * 컨테이너 `py-24` 때문에 Divider의 `h-full`이 콘텐츠 높이(≈12px)로 짧게 렌더된다(Figma와 동일).
+ * 컨테이너 `py-24` 때문에 Divider의 `h-full`이 콘텐츠 높이(약 12)로 짧게 렌더된다(Figma와 동일).
  *
  * 토큰 매핑:
  *  - 배경 bg/subtle → `bg-bg-subtle`
- *  - 텍스트 text/default(#222, 13px) → `text-text-default` + `type-caption-base`
- *  - 높이 60 → `h-60`, 상하 여백 scale/24 → `py-24`, 항목 간격 scale/10 → `gap-10`
+ *  - 텍스트 text/default(size/13) → `text-text-default` + `type-caption-base`
+ *  - 높이 → `h-60`, 상하 여백 scale/24 → `py-24`, 항목 간격 scale/10 → `gap-10`
  */
 type TopbarMenuProps = {
   /** 리전 표시. */

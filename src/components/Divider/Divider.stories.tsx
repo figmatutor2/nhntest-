@@ -4,7 +4,7 @@ import { Divider } from "./Divider";
 /**
  * 범용 구분선 (Figma node 134-5140).
  * `orientation`으로 선 방향을 고르며(vertical=세로선, horizontal=가로선),
- * 색은 `bg-bg-muted`, 굵기는 `w-1`/`h-1`(=1px) 토큰으로만 표현된다.
+ * 색은 `bg-bg-muted`, 굵기는 `w-1`/`h-1` 토큰으로만 표현된다.
  * 길이는 부모 컨테이너를 따르므로 스토리에서 고정 크기 래퍼로 감싸 보여준다.
  */
 const meta: Meta<typeof Divider> = {

@@ -10,11 +10,11 @@
  *  ※ Figma 변형 이름(`horizental`/`vertical`)은 오타 + 축이 반대라, 관용 의미로 재명명하고 매핑만 기록한다.
  *
  * 토큰 매핑 (Figma 변수 → 프로젝트 토큰):
- *  - 선 색 bg/muted(#e5e5e5) → `bg-bg-muted` (Figma는 stroke가 아닌 1px 채움 사각형)
- *  - 굵기 1px               → `w-1` / `h-1` (= `--spacing-1`)
+ *  - 선 색 bg/muted → `bg-bg-muted` (Figma는 stroke가 아닌 채움 사각형)
+ *  - 굵기          → `w-1` / `h-1` (= `--spacing-1`)
  *
  * 길이는 고정하지 않고 부모 컨테이너를 따른다(vertical=`h-full`, horizontal=`w-full`).
- * Topbar(높이 60)에 넣으면 세로선이 자동으로 60px가 된다. raw px/hex/arbitrary 미사용.
+ * Topbar 안에 넣으면 세로선이 자동으로 그 행 높이를 따른다. raw px/hex/arbitrary 미사용.
  */
 type DividerProps = {
   /** 선의 방향. vertical=세로선(기본), horizontal=가로선. */
