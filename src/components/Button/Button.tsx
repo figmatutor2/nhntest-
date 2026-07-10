@@ -65,11 +65,24 @@ const VARIANT: Record<ButtonVariant, { enabled: string; disabled: string }> = {
     disabled: "bg-fill-secondary-01 text-static-white opacity-40",
   },
   tertiary: {
+    // 레이블 색은 size별로 다름(아래 TERTIARY_LABEL 참조)이라 여기선 배경·보더만.
     enabled:
-      "bg-fill-tertiary-01 text-text-default border border-border-default hover:border-border-strong",
+      "bg-fill-tertiary-01 border border-border-default hover:border-border-strong",
     disabled:
       "bg-fill-tertiary-01 text-text-disabled border border-border-default",
   },
+};
+
+/**
+ * tertiary enabled 레이블 색 (Figma node 106-4623 실측):
+ *  - sm  : 기본 text/secondary → hover 시 text/default 로 전환
+ *  - md·lg: text/default 고정
+ * (disabled 는 VARIANT.tertiary.disabled 의 text-text-disabled 로 처리)
+ */
+const TERTIARY_LABEL: Record<ButtonSize, string> = {
+  sm: "text-text-secondary hover:text-text-default",
+  md: "text-text-default",
+  lg: "text-text-default",
 };
 
 const BASE =
@@ -100,12 +113,15 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const state = disabled ? VARIANT[variant].disabled : VARIANT[variant].enabled;
+  // tertiary enabled 만 size별 레이블 색 오버라이드(sm=text/secondary, md·lg=text/default).
+  const tertiaryLabel =
+    variant === "tertiary" && !disabled ? TERTIARY_LABEL[size] : "";
 
   return (
     <button
       type={type}
       disabled={disabled}
-      className={[BASE, SIZE[size], LABEL[size], state, className]
+      className={[BASE, SIZE[size], LABEL[size], state, tertiaryLabel, className]
         .filter(Boolean)
         .join(" ")}
       data-node-id="106:4623"
