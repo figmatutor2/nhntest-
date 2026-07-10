@@ -22,7 +22,7 @@
  *  보더   border/default   → border-border-default
  *         border/strong    → border-border-strong  (hover·focus)
  *         status/critical  → border-status-critical (caution)
- *  텍스트 text/primary     → text-text-primary
+ *  텍스트 text/default     → text-text-default (입력값 색. Figma는 text/primary였으나 요청에 따라 text/default 적용)
  *  라운드 radius/2         → rounded-2
  *  높이   32               → h-32
  *  최소폭 min-width 180    → min-w-180 (--spacing-180)
@@ -35,7 +35,7 @@
 import { useId, type InputHTMLAttributes } from "react";
 
 const BASE =
-  "h-32 min-w-180 px-12 py-6 rounded-2 border border-solid type-caption-base text-text-primary";
+  "h-32 min-w-180 px-12 py-6 rounded-2 border border-solid type-caption-base text-text-default";
 
 export interface InputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
