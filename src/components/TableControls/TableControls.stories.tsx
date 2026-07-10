@@ -24,7 +24,6 @@ const meta: Meta<typeof TableControls> = {
     columnLabel: "이름",
     pageSizeLabel: "10개씩 보기",
     deleteDisabled: true,
-    searchPlaceholder: "검색어를 입력하세요",
   },
   argTypes: {
     count: { control: "number", description: '"총 N 개"로 표시할 항목 수' },
@@ -34,7 +33,6 @@ const meta: Meta<typeof TableControls> = {
       control: "boolean",
       description: "삭제 버튼 비활성(선택 항목이 있을 때 활성)",
     },
-    searchPlaceholder: { control: "text", description: "검색어 플레이스홀더" },
   },
   decorators: [
     (Story) => (

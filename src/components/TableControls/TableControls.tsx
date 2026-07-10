@@ -41,8 +41,6 @@ export interface TableControlsProps {
   onSearchChange?: ChangeEventHandler<HTMLInputElement>;
   /** 검색 실행(버튼 클릭·Enter). */
   onSearch?: () => void;
-  /** 검색어 플레이스홀더. */
-  searchPlaceholder?: string;
   /** 추가 버튼 클릭. */
   onAdd?: () => void;
   /** 삭제 버튼 클릭. */
@@ -60,7 +58,6 @@ export function TableControls({
   searchValue,
   onSearchChange,
   onSearch,
-  searchPlaceholder,
   onAdd,
   onDelete,
   deleteDisabled = true,
@@ -86,12 +83,7 @@ export function TableControls({
           }}
         >
           <Dropdown label={columnLabel} aria-label={`검색 기준: ${columnLabel}`} />
-          <Input
-            label="검색어"
-            value={searchValue}
-            onChange={onSearchChange}
-            placeholder={searchPlaceholder}
-          />
+          <Input label="검색어" value={searchValue} onChange={onSearchChange} />
           <Button type="submit" variant="tertiary" size="md" leadingIcon="color-default">
             검색
           </Button>

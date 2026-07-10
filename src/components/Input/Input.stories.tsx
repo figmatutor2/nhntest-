@@ -5,7 +5,7 @@ import { Input } from "./Input";
  * NHN 디자인시스템 Input — ControlResource/Input (Figma node 134-4515).
  * 네이티브 <input> 기반. 상태: default · hover(:hover) · disabled · caution(invalid).
  * a11y: `label` 지정 시 sr-only <label>이 htmlFor로 연결된다.
- * 모든 시각 값은 토큰 유틸리티(bg-fill-white/bg-bg-surface, border-*, text-text-primary,
+ * 모든 시각 값은 토큰 유틸리티(bg-fill-white/bg-bg-surface, border-*, text-text-default,
  * rounded-2, h-32, min-w-180, px-12 py-6, type-caption-base)로만 표현된다.
  */
 const meta: Meta<typeof Input> = {
@@ -21,7 +21,6 @@ const meta: Meta<typeof Input> = {
   },
   args: {
     label: "검색어",
-    placeholder: "입력하세요",
     invalid: false,
     disabled: false,
   },
@@ -30,7 +29,6 @@ const meta: Meta<typeof Input> = {
       control: "text",
       description: "접근성 레이블(sr-only <label>로 연결)",
     },
-    placeholder: { control: "text", description: "플레이스홀더" },
     invalid: {
       control: "boolean",
       description: "검증 오류(caution) — aria-invalid + border/status-critical",
@@ -49,7 +47,7 @@ type Story = StoryObj<typeof Input>;
 /** 기본(default) — 흰 배경 + border/default. */
 export const Default: Story = {};
 
-/** 값 입력 — 텍스트 색은 text/primary. */
+/** 값 입력 — 입력값 텍스트 색은 text/default. */
 export const WithValue: Story = { args: { defaultValue: "인스턴스-01" } };
 
 /** caution — 검증 오류. `invalid`가 aria-invalid로 연결되고 보더가 border/status-critical. */
@@ -59,16 +57,17 @@ export const Caution: Story = { args: { invalid: true, defaultValue: "잘못된 
 export const Disabled: Story = { args: { disabled: true, defaultValue: "수정 불가" } };
 
 /**
- * 상태 매트릭스 — Figma node 134-4515 의 4종 배치와 대조.
- * hover 는 정적으로 표현 불가하므로 마우스오버로 확인.
+ * 상태 매트릭스 — Figma node 134-4515 의 4종 배치와 대조(입력값 없는 빈 상태).
+ * default·hover 는 빈 필드로 동일하게 보이며 hover 는 마우스오버로 확인,
+ * disabled 는 회색·opacity, caution 은 적색 보더로 구분된다.
  */
 export const States: Story = {
   render: () => (
     <div className="flex flex-col gap-8">
-      <Input label="default" placeholder="default" />
-      <Input label="hover" placeholder="hover (마우스오버로 확인)" />
-      <Input label="disabled" placeholder="disabled" disabled />
-      <Input label="caution" defaultValue="caution" invalid />
+      <Input label="default" />
+      <Input label="hover (마우스오버로 확인)" />
+      <Input label="disabled" disabled />
+      <Input label="caution" invalid />
     </div>
   ),
 };
