@@ -1,0 +1,28 @@
+/*
+ * spacing.tokens.css — NHN 디자인시스템 스페이싱 토큰 (SSOT).
+ * 출처: Figma "Spacing Guide" (node 155:5240), collection `scale/*` — 18 스케일 토큰.
+ * Figma `scale/N` (= N px) → `--spacing-N`. Tailwind 유틸리티 p-N / gap-N / m-N 등 생성.
+ * 예: scale/16 → --spacing-16 → p-16 (=16px).
+ */
+@theme {
+  --spacing-1: 1px;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-5: 5px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-11: 11px;
+  --spacing-12: 12px;
+  --spacing-13: 13px;
+  --spacing-15: 15px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-25: 25px;
+  --spacing-26: 26px;
+  --spacing-30: 30px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-50: 50px;
+}
