@@ -29,6 +29,7 @@ const FIGMA_NAMES: Record<IconName, string> = {
   "chevron-double-right": "ic/chevronDoubleRight",
   "arrow-down": "ic/arrowDown",
   "arrow-up": "ic/arrowUp",
+  notice: "ic/noticeIcon",
 };
 
 const meta: Meta<typeof Icon> = {

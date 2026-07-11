@@ -40,6 +40,7 @@ export const ICON_NAMES = [
   "chevron-double-right",
   "arrow-down",
   "arrow-up",
+  "notice",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];
@@ -148,6 +149,14 @@ const PATHS: Record<IconName, ReactNode> = {
   ),
   "arrow-up": (
     <path fillRule="evenodd" clipRule="evenodd" d="M14 13L10 8L6 13H14Z" />
+  ),
+  // 원 채움 + 느낌표(!) evenodd 로 뚫린 알림 배지. 20×20 풀블리드(r=10) 원.
+  notice: (
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M20 10C20 15.5228 15.5228 20 10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0C15.5228 0 20 4.47715 20 10ZM11.6667 5V11.6667H8.33333V5H11.6667ZM11.6667 15.8333V13.3333H8.33333V15.8333H11.6667Z"
+    />
   ),
 };
 
