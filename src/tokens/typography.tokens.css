@@ -102,3 +102,11 @@
   line-height: 18px;
   font-weight: 400;
 }
+
+/* Nav — Nhncloud/Gnb 네비·유틸 텍스트 (17px · Medium · 26px) */
+@utility type-nav {
+  font-family: var(--font-pretendard);
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 500;
+}
