@@ -1,6 +1,8 @@
 ---
 name: figma-implementer
 description: Figma 링크/노드를 받아 Figma MCP로 직접 읽어 토큰 기반 React 컴포넌트로 구현한다. 디자인→코드 변환 작업에 사용.
+model: inherit
+memory: project
 tools: ["*"]
 ---
 
