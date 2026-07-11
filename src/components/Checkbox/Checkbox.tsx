@@ -34,15 +34,10 @@ export interface CheckboxProps
   label?: ReactNode;
 }
 
-/** 체크 표시 — 15px 박스 안에 흰색 체크(currentColor). 장식용(aria-hidden). */
+/** 체크 표시 — 흰색 체크(currentColor). 장식용(aria-hidden). 표시 여부는 래퍼가 제어. */
 function CheckMark() {
   return (
-    <svg
-      viewBox="0 0 12 12"
-      fill="none"
-      aria-hidden
-      className="size-11 text-static-white opacity-0 peer-checked:opacity-100"
-    >
+    <svg viewBox="0 0 12 12" fill="none" aria-hidden className="size-11 text-static-white">
       <path
         d="M2.5 6.2 5 8.7 9.5 3.5"
         stroke="currentColor"
@@ -69,7 +64,7 @@ export function Checkbox({ danger = false, label, className, disabled, ...rest }
   return (
     <label
       className={[
-        "inline-flex items-center gap-8 select-none",
+        "relative inline-flex items-center gap-8 select-none",
         disabled ? "cursor-not-allowed" : "cursor-pointer",
         className,
       ]
@@ -77,7 +72,9 @@ export function Checkbox({ danger = false, label, className, disabled, ...rest }
         .join(" ")}
     >
       <input type="checkbox" disabled={disabled} className="peer sr-only" {...rest} />
-      <span className={box}>
+      {/* 박스와 체크는 input 의 형제여야 peer-checked 가 도달한다(중첩 시 미적용). */}
+      <span className={box} aria-hidden />
+      <span className="pointer-events-none absolute left-0 top-1/2 grid size-15 -translate-y-1/2 place-items-center opacity-0 peer-checked:opacity-100">
         <CheckMark />
       </span>
       {label != null && (
