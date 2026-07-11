@@ -31,6 +31,7 @@
   --palette-neutral-300: #eeeeee;
   --palette-neutral-400: #e5e5e5;
   --palette-neutral-500: #dddddd;
+  --palette-neutral-550: #c8ccd4;
   --palette-neutral-600: #cccccc;
   --palette-neutral-700: #aaaaaa;
   --palette-neutral-800: #777777;
@@ -73,6 +74,7 @@
   --color-text-primary: var(--palette-blue-700);
   --color-text-secondary: var(--palette-neutral-900);
   --color-text-disabled: var(--palette-neutral-700);
+  --color-text-placeholder: var(--palette-neutral-550);
 
   /* background */
   --color-bg-canvas: var(--color-static-white);
