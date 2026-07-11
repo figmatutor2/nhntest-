@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { LogoButton } from "./LogoButton";
 import { Tab, type TabType } from "./Tab";
 import { TopbarMenu } from "./TopbarMenu";
@@ -40,6 +40,8 @@ type TopbarProps = {
   language?: string;
   /** 우측 메뉴 — 계정. */
   account?: string;
+  /** 계정 텍스트 hover 시 아래로 펼칠 드롭다운(예: `<AccountMenu />`). TopbarMenu로 전달. */
+  accountMenu?: ReactNode;
   /** 기본 유틸리티에 덧붙이는 추가 Tailwind 토큰 클래스. */
   className?: string;
 };
@@ -57,6 +59,7 @@ export function Topbar({
   region,
   language,
   account,
+  accountMenu,
   className,
 }: TopbarProps) {
   return (
@@ -78,7 +81,12 @@ export function Topbar({
           </Fragment>
         ))}
       </div>
-      <TopbarMenu region={region} language={language} account={account} />
+      <TopbarMenu
+        region={region}
+        language={language}
+        account={account}
+        accountMenu={accountMenu}
+      />
     </header>
   );
 }
