@@ -11,6 +11,8 @@
   --spacing-5: 5px;
   --spacing-6: 6px;
   --spacing-8: 8px;
+  /* AccountMenu 드롭다운 패널 세로 패딩(py-9) — Figma "NHN 실습 디자인시스템"(node 256:2691) 프레임 raw 값. Figma scale 컬렉션에 scale/9 변수 없음. */
+  --spacing-9: 9px;
   --spacing-10: 10px;
   --spacing-11: 11px;
   --spacing-12: 12px;
@@ -21,11 +23,15 @@
   --spacing-24: 24px;
   --spacing-25: 25px;
   --spacing-26: 26px;
+  /* RoundButton lg 좌우 패딩(px-28) — Figma "NHN 실습 디자인시스템"(node 256:2852) 프레임 raw 값. Figma scale 컬렉션에 scale/28 변수 없음. */
+  --spacing-28: 28px;
   --spacing-30: 30px;
   --spacing-32: 32px;
   --spacing-40: 40px;
   /* 비그리드 raw 값 — Figma "Button"(node 106:4623) 프레임 min-width에서 직접 유래. 8그리드 스케일 아님. */
   --spacing-47: 47px;
+  /* RoundButton lg 높이(h-48, 이후 TextInput 높이 재사용) — Figma "NHN 실습 디자인시스템"(node 256:2852) 프레임 raw 값. Figma scale 컬렉션에 scale/48 변수 없음. */
+  --spacing-48: 48px;
   --spacing-50: 50px;
   /* Topbar 행 높이 — ResourceTopbar(logo/tab/menu) + 조립 Topbar 4개 파츠에서 반복되는 하드코딩 60px를 토큰으로 승격.
      Figma spacing 컬렉션(node 155:5240)에 scale/60 변수는 없음(raw 프레임 높이). 8그리드 스케일 아님. */
@@ -34,6 +40,8 @@
   /* ControlResource 폼 요소 최소 폭 — Dropdown(min-w 117)·Input(min-w 180) 프레임 폭에서 직접 유래.
      Figma spacing 컬렉션(node 155:5240)에 scale/117·scale/180 변수 없음(raw 프레임 폭). 8그리드 스케일 아님. */
   --spacing-117: 117px;
+  /* AccountMenu 드롭다운 고정 폭(w-156) — Figma "NHN 실습 디자인시스템"(node 256:2691) raw 프레임 폭에서 직접 유래. 8그리드 스케일 아님(scale/156 변수 없음). */
+  --spacing-156: 156px;
   --spacing-180: 180px;
   /* LnbNavigation 고정 폭 — 레이아웃(페이지 레벨) 컴포넌트 LnbNavigation 조립본의 고정 width.
      Figma "NHN 실습 디자인시스템"(node 109:4672)의 raw 프레임 폭에서 직접 유래. 8그리드 스케일 아님(scale/260 변수 없음). */
