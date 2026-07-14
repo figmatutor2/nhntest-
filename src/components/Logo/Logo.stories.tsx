@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Logo } from "./Logo";
 
 /**
- * "NHN Cloud | Console" 워드마크 (Figma node 58-3058).
+ * "NHN CLOUD | Console" 워드마크 (Figma node 58-3058).
  * 단색 벡터이며 색은 text 토큰으로 결정된다. 기본값은 `fill/white`(어두운 배경용).
  */
 const meta: Meta<typeof Logo> = {
@@ -28,7 +28,7 @@ export default meta;
 
 type Story = StoryObj<typeof Logo>;
 
-/** 기본: 어두운 배경 위 흰색 로고 (Figma 원본 스펙, 203×16). */
+/** 기본: 어두운 배경 위 흰색 로고 (Figma 원본 스펙, 210×16). */
 export const Default: Story = {
   render: (args) => (
     <div className="bg-bg-inverse p-8">
