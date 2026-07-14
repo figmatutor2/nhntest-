@@ -28,9 +28,11 @@
   /* RoundButton lg 좌우 패딩(px-28) — Figma "NHN 실습 디자인시스템"(node 256:2852) 프레임 raw 값. Figma scale 컬렉션에 scale/28 변수 없음. */
   --spacing-28: 28px;
   --spacing-30: 30px;
+  /* Figma scale 컬렉션(node 155:5240, 18개)에 scale/32 변수 없음 — 코드에서 사용하는 raw 값(Pagination size-32·Input h-32·Toolbar h-32 등). 2026-07-14 재동기화에서 Figma 부재 확인, 사용 중이라 유지. */
   --spacing-32: 32px;
   /* Modal cardPlaceholder(결제수단 추가 영역, node 326:1682) 상하 패딩(py-33) — Figma "NHN 실습 디자인시스템"(node 329:1587 Modal/Server Security Check) raw 프레임 치수. 프레임 높이 106 = 33*2 + 버튼 40. Figma scale 컬렉션에 scale/33 변수 없음. */
   --spacing-33: 33px;
+  /* Figma scale 컬렉션(node 155:5240, 18개)에 scale/40 변수 없음 — 코드에서 사용하는 raw 값(Button lg h-40·RoundButton sm h-40·Modal overlay p-40 등). 2026-07-14 재동기화에서 Figma 부재 확인, 사용 중이라 유지. */
   --spacing-40: 40px;
   /* Modal header(node 326:1641) 상단 패딩(pt-45) — Figma "NHN 실습 디자인시스템"(node 329:1587 Modal/Server Security Check) raw 프레임 치수. header 높이 111 = 45 + 타이틀 36 + 30. Figma scale 컬렉션에 scale/45 변수 없음. */
   --spacing-45: 45px;

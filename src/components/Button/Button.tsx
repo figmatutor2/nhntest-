@@ -24,7 +24,7 @@
  *  여백   scale 8·4 / 12·6 / 13·11  → px-8 py-4 / px-12 py-6 / px-13 py-11
  *  간격   scale 1 / 2               → gap-1 / gap-2
  *  레이블 Body 13 R                 → type-caption-base (sm·md)
- *         Button lg 15 R            → type-button-lg    (lg)
+ *         Button lg → Body Base 15/22/500 → type-body-base (lg)
  *  아이콘 size-20, 색은 currentColor 상속(레이블 색과 동일) → <Icon> 기본 크기
  *  최소너비 Figma min-width md 47 / lg 86 → min-w-47 / min-w-86 (sm은 min-width 없음)
  *
@@ -51,7 +51,7 @@ const SIZE: Record<ButtonSize, string> = {
 const LABEL: Record<ButtonSize, string> = {
   sm: "type-caption-base",
   md: "type-caption-base",
-  lg: "type-button-lg",
+  lg: "type-body-base",
 };
 
 /** 유형별 배경·텍스트·보더 (enabled = default+hover, disabled 별도). */

@@ -16,7 +16,7 @@
  *  유틸↔Console 간격 80      → gap-80
  *  유틸 링크 간격 28         → gap-28
  *  텍스트 (Figma raw 니어블랙 → 승격) → text-text-default
- *  타이포 17/26 Medium (raw 승격)      → type-nav
+ *  타이포 Body Large 16/20/500        → type-body-large  (Figma GNB 메뉴 텍스트 공유 스타일 = Typography/Body Large. 2026-07-15 정합 감사에서 기존 type-nav 17/26/500이 Figma 근거 없는 code-only 값임이 확인되어 실측값 type-body-large로 이관)
  *  로고               → <LogoNhncloud/> (퍼블릭 존 신규 컴포넌트)
  *  Console 버튼       → <RoundButton size="sm"/> (퍼블릭 존 신규 컴포넌트 재사용)
  *
@@ -34,7 +34,7 @@ const UTILS = ["마이페이지", "문의하기"];
 
 /** 네비 링크 공통 유틸리티 — 풀하이트 클릭 영역 + 토큰 타이포/색. hover 는 CSS. */
 const NAV_LINK =
-  "flex h-72 items-center type-nav text-text-default whitespace-nowrap " +
+  "flex h-72 items-center type-body-large text-text-default whitespace-nowrap " +
   "cursor-pointer transition-colors hover:text-text-primary";
 
 export function NhncloudGnb({ className }: { className?: string }) {

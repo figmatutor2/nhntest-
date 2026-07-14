@@ -11,10 +11,39 @@ Figma "NHN 실습 디자인시스템" → 코드 토큰 매핑. 추출: `get_var
 | 카테고리 | 상태 | 파일 |
 |----------|------|------|
 | **Color** | ✅ 완료 | `src/tokens/colors.tokens.css` |
-| Spacing (`scale/*`) | ⏳ 다음 청크 | `src/tokens/spacing.tokens.css` (예정) |
-| Radius (`radius/*`) | ⏳ 다음 청크 | (예정) |
-| Typography (Text Styles) | ⏳ 다음 청크 (@utility) | (예정) |
-| Shadow 등 | ⏳ 다음 청크 | (예정) |
+| **Spacing** (`scale/*`) | ✅ 완료 | `src/tokens/spacing.tokens.css` |
+| **Radius** (`radius/*`) | ✅ 완료 | `src/tokens/radius.tokens.css` |
+| **Typography** (Text Styles, @utility) | ✅ 완료 | `src/tokens/typography.tokens.css` |
+| **Shadow** | ✅ 완료 (컴포넌트 effect 유래, Figma 공용 변수 없음) | `src/tokens/shadows.tokens.css` |
+| **Breakpoint** | ✅ 완료 (Tailwind 기본값, Figma 출처 없음) | `src/tokens/breakpoint.tokens.css` |
+
+---
+
+## 2026-07-14 재동기화 결과 (READ + DIFF)
+
+Figma cleanup(하드코딩→토큰 연결, 외부 라이브러리 참조→로컬 변수 교체, 일부 텍스트 스타일 정리) 후 재동기화.
+읽은 노드: `146-10144`(전체 변수+텍스트 스타일), `75:3942`(타이포), `155:5240`(spacing), `155:5329`(radius).
+
+- **값 변경 0건.** 색·간격·라디우스·타이포(size/lineHeight/weight) 모두 기존 코드 값과 일치 — cleanup은 값 보존형이었음을 확인. 토큰 값은 변경하지 않음(주석·문서만 갱신).
+- **'Label' 텍스트 스타일 삭제:** Figma에서 없어짐. 코드에 대응 유틸리티(`type-label`)가 없어 지울 토큰 없음.
+- **15px → Body Base 통합 (이관 완료):** Figma의 유일한 15px 스타일은 `Body Base`(15/22/500). `type-button-lg`(15/18/400)를 뒷받침하던 Figma 스타일은 삭제됨. figma-implementer가 node `106:4623` 실측으로 Button lg 레이블 = `Typography/Body Base`(15/22/500) 링크임을 확인하고 `Button.tsx`의 `LABEL.lg`를 `type-button-lg` → `type-body-base`로 이관 완료. 이로써 `type-button-lg`는 className 사용처 0건이 되어 **유틸리티를 코드에서 제거**함(code↔Figma 일치). 이관에 따른 시각 변화: line-height 18→22, weight 400(Regular)→500(Medium).
+- **code-only 토큰(Figma 부재이나 사용 중 → 유지):**
+  - `--color-text-placeholder` / `--palette-neutral-550`(#c8ccd4) — Figma에 `text/placeholder`·`neutral/550` 없음.
+  - `--spacing-32` — Pagination size-32·Input h-32·Toolbar h-32.  `--spacing-40` — Button lg h-40·RoundButton sm h-40·Modal overlay p-40.
+- **참조 한계:** `get_variable_defs`는 최종 해석값(hex/px)만 반환하므로 "하드코딩→토큰 연결·외부 참조→로컬 변수 교체" 같은 **참조 출처 변경은 개별 관측 불가.** 단 최종값이 코드와 전부 일치 → CSS 출력 무변화 확인.
+
+---
+
+## 2026-07-15 타이포 정합 감사
+
+전 컴포넌트 타이포 정합 감사 실시.
+
+- **NhncloudGnb → Body Large 이관:** GNB 메뉴 텍스트가 Figma 공유 스타일 `Typography/Body Large`(16/20/500)임이 figma-implementer node `256:2900` 실측으로 확인됨. 기존 `type-nav`(17/26/500)는 Figma 근거 없던 code-only 값이었음. NhncloudGnb.tsx를 `type-nav` → `type-body-large`로 이관 완료. 이로써 `type-nav`는 className 사용처 0건 orphan이 되어 **유틸리티를 코드에서 제거**함. 이관에 따른 시각 변화: size 17→16, line-height 26→20.
+- **결과: code-only 타이포 유틸리티 0개.** 타이포 유틸리티 10개 전부 Figma 텍스트 스타일과 1:1 대응.
+- **정합 확인·코드 미수정(Figma 후속 사안):**
+  - Button lg secondary/tertiary는 Figma 로컬 15/18/400 잔재이나 코드는 `type-body-base`(Body Base) 유지.
+  - Footer 링크 line-height 40은 바 센터링 관용.
+  - 둘 다 코드 미수정, Figma 측 후속 사안으로 남김.
 
 ---
 
@@ -110,3 +139,25 @@ Figma "NHN 실습 디자인시스템" → 코드 토큰 매핑. 추출: `get_var
 | `fill/white` | `--color-fill-white` | `static/white` | `#ffffff` | `bg-fill-white` |
 
 > 참고: Figma에서 `neutral/850`(#444444)이 `neutral/900`(#555555)보다 어둡다 — 원본 데이터 그대로 유지함.
+
+## Typography — Text Styles ↔ @utility
+
+Figma 텍스트 스타일(node `75:3942`) → 코드 `@utility`. 값 형식: size / lineHeight / weight.
+size·lineHeight·weight가 묶인 합성이라 CSS 변수가 아니라 `@utility` 클래스로 생성한다.
+
+| Figma 텍스트 스타일 | 코드 유틸리티 | size / lh / weight | style |
+|---|---|---|---|
+| `Typography/Display` | `type-display` | 34 / 50 / 700 | Bold |
+| `Typography/Heading 1` | `type-heading-1` | 22 / 34 / 400 | Regular |
+| `Typography/Heading 2` | `type-heading-2` | 20 / 28 / 400 | Regular |
+| `Typography/Heading 3` | `type-heading-3` | 19 / 34 / 700 | Bold |
+| `Typography/Heading 4` | `type-heading-4` | 18 / 44 / 400 | Regular |
+| `Typography/Body Large` | `type-body-large` | 16 / 20 / 500 | Medium |
+| `Typography/Body Base` | `type-body-base` | 15 / 22 / 500 | Medium |
+| `Typography/Body Small` | `type-body-small` | 14 / 20 / 400 | Regular |
+| `Typography/Caption Base` | `type-caption-base` | 13 / 20 / 400 | Regular |
+| `Typography/Caption Small` | `type-caption-small` | 12 / 18 / 400 | Regular |
+
+> **code-only 타이포 없음** — 유틸리티 10개 모두 Figma 텍스트 스타일과 1:1 대응.
+> `type-button-lg`(15/18/400)는 Body Base 통합으로 Button lg가 `type-body-base` 이관 후 제거(2026-07-14).
+> `type-nav`(17/26/500)는 Figma 근거 없던 code-only 값으로, NhncloudGnb 실제 스펙이 Body Large(16/20/500)임이 확인되어 `type-body-large` 이관 후 제거(2026-07-15).
