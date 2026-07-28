@@ -18,7 +18,10 @@ const meta: Meta<typeof NaviMenuPrj2depth> = {
   },
   argTypes: {
     label: { control: "text", description: "항목 라벨" },
-    active: { control: "boolean", description: "선택(active) 상태 — 파란색 강조" },
+    active: {
+      control: "boolean",
+      description: "선택(active) 상태 — 파란색 강조",
+    },
     className: { control: "text", description: "추가 Tailwind 토큰 클래스" },
   },
   args: { label: "Auto Scale" },

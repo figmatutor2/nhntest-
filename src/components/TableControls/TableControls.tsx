@@ -65,13 +65,20 @@ export function TableControls({
 }: TableControlsProps) {
   return (
     <div
-      className={["flex w-full flex-col items-start gap-8 bg-bg-canvas", className]
+      className={[
+        "flex w-full flex-col items-start gap-8 bg-bg-canvas",
+        className,
+      ]
         .filter(Boolean)
         .join(" ")}
       data-node-id="137:7304"
     >
       {/* 1행 — 추가/삭제 */}
-      <Toolbar onAdd={onAdd} onDelete={onDelete} deleteDisabled={deleteDisabled} />
+      <Toolbar
+        onAdd={onAdd}
+        onDelete={onDelete}
+        deleteDisabled={deleteDisabled}
+      />
 
       {/* 2행 — 좌측 검색 / 우측 개수·페이지 크기 */}
       <div className="flex w-full items-center justify-between">
@@ -82,9 +89,17 @@ export function TableControls({
             onSearch?.();
           }}
         >
-          <Dropdown label={columnLabel} aria-label={`검색 기준: ${columnLabel}`} />
+          <Dropdown
+            label={columnLabel}
+            aria-label={`검색 기준: ${columnLabel}`}
+          />
           <Input label="검색어" value={searchValue} onChange={onSearchChange} />
-          <Button type="submit" variant="tertiary" size="md" leadingIcon="color-default">
+          <Button
+            type="submit"
+            variant="tertiary"
+            size="md"
+            leadingIcon="color-default"
+          >
             검색
           </Button>
         </form>

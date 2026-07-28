@@ -25,7 +25,10 @@ const meta: Meta<typeof TextInput> = {
     message: "비밀번호가 일치하지 않습니다.",
   },
   argTypes: {
-    caution: { control: "boolean", description: "에러(주의) 상태 — critical 보더 + aria-invalid" },
+    caution: {
+      control: "boolean",
+      description: "에러(주의) 상태 — critical 보더 + aria-invalid",
+    },
     message: { control: "text", description: "에러 문구 (caution 일 때 표시)" },
     placeholder: { control: "text", description: "플레이스홀더" },
     className: {
@@ -36,7 +39,8 @@ const meta: Meta<typeof TextInput> = {
   // 폭은 컨테이너가 결정 — Figma 프레임 폭(440)을 재현하는 데모 래퍼(컴포넌트 자체는 w-full).
   decorators: [
     (Story) => (
-      <div style={{ inlineSize: "440px" }}>{/* token-exempt: Storybook 데모 프레임 폭 440(컴포넌트는 w-full) */}
+      <div style={{ inlineSize: "440px" }}>
+        {/* token-exempt: Storybook 데모 프레임 폭 440(컴포넌트는 w-full) */}
         <Story />
       </div>
     ),
@@ -60,8 +64,17 @@ export const States: Story = {
   render: (args) => (
     <div className="flex flex-col gap-24">
       <TextInput {...args} caution={false} placeholder="비밀번호" />
-      <TextInput {...args} caution={false} placeholder="비밀번호 (hover 확인)" />
-      <TextInput {...args} caution message="비밀번호가 일치하지 않습니다." placeholder="비밀번호" />
+      <TextInput
+        {...args}
+        caution={false}
+        placeholder="비밀번호 (hover 확인)"
+      />
+      <TextInput
+        {...args}
+        caution
+        message="비밀번호가 일치하지 않습니다."
+        placeholder="비밀번호"
+      />
     </div>
   ),
 };

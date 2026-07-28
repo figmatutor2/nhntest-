@@ -27,7 +27,16 @@ import { LogoNhncloud } from "../LogoNhncloud/LogoNhncloud";
 import { RoundButton } from "../RoundButton/RoundButton";
 
 /** 주요 메뉴 항목(Figma 순서). */
-const MENU = ["소개", "솔루션", "서비스", "요금", "마켓플레이스", "파트너", "고객지원", "리소스"];
+const MENU = [
+  "소개",
+  "솔루션",
+  "서비스",
+  "요금",
+  "마켓플레이스",
+  "파트너",
+  "고객지원",
+  "리소스",
+];
 
 /** 우측 유틸 링크(Figma 순서). */
 const UTILS = ["마이페이지", "문의하기"];

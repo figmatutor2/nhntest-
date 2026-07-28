@@ -22,7 +22,11 @@ import { Navigation } from "../components/Navigation/Navigation";
 import { TabMenu } from "../components/TabMenu/TabMenu";
 import { TabBoxGroup } from "../components/TabBoxGroup/TabBoxGroup";
 import { TableControls } from "../components/TableControls/TableControls";
-import { Table, type TableColumn, type TableRow } from "../components/Table/Table";
+import {
+  Table,
+  type TableColumn,
+  type TableRow,
+} from "../components/Table/Table";
 import { Pagination } from "../components/Pagination/Pagination";
 import { Footer } from "../components/Footer/Footer";
 import { Button } from "../components/Button/Button";
@@ -40,12 +44,67 @@ const COLUMNS: TableColumn[] = [
 
 /* 방화벽 객체 6행 — Figma 시안 데이터 그대로. */
 const ROWS: TableRow[] = [
-  { id: "all", cells: { name: "ALL", type: "포트", protocol: "ALL", port: "ALL", view: "보기" } },
-  { id: "all-tcp", cells: { name: "ALL TCP", type: "포트", protocol: "TCP", port: "1-6535", view: "보기" } },
-  { id: "all-udp", cells: { name: "ALL UDP", type: "포트", protocol: "UDP", port: "1-6535", view: "보기" } },
-  { id: "all-lcmp", cells: { name: "ALL LCMP", type: "포트", protocol: "LCMP", port: "ALL", view: "보기", edit: "수정" } },
-  { id: "port-test", cells: { name: "port-test", type: "포트", protocol: "TCP", port: "3389", view: "보기" } },
-  { id: "randge-test", cells: { name: "randge-test", type: "범위", protocol: "TCP", port: "5000 - 6000", view: "보기" } },
+  {
+    id: "all",
+    cells: {
+      name: "ALL",
+      type: "포트",
+      protocol: "ALL",
+      port: "ALL",
+      view: "보기",
+    },
+  },
+  {
+    id: "all-tcp",
+    cells: {
+      name: "ALL TCP",
+      type: "포트",
+      protocol: "TCP",
+      port: "1-6535",
+      view: "보기",
+    },
+  },
+  {
+    id: "all-udp",
+    cells: {
+      name: "ALL UDP",
+      type: "포트",
+      protocol: "UDP",
+      port: "1-6535",
+      view: "보기",
+    },
+  },
+  {
+    id: "all-lcmp",
+    cells: {
+      name: "ALL LCMP",
+      type: "포트",
+      protocol: "LCMP",
+      port: "ALL",
+      view: "보기",
+      edit: "수정",
+    },
+  },
+  {
+    id: "port-test",
+    cells: {
+      name: "port-test",
+      type: "포트",
+      protocol: "TCP",
+      port: "3389",
+      view: "보기",
+    },
+  },
+  {
+    id: "randge-test",
+    cells: {
+      name: "randge-test",
+      type: "범위",
+      protocol: "TCP",
+      port: "5000 - 6000",
+      view: "보기",
+    },
+  },
 ];
 
 export interface ConsolePageProps {
@@ -100,9 +159,15 @@ export function ConsolePage({ onAccountMenuSelect }: ConsolePageProps = {}) {
                 breadcrumb={["Network Firewall", "객체"]}
                 actions={
                   <>
-                    <Button variant="tertiary" size="md">URL&Appkey</Button>
-                    <Button variant="tertiary" size="md">사용자 가이드</Button>
-                    <Button variant="tertiary" size="md">퀵 가이드</Button>
+                    <Button variant="tertiary" size="md">
+                      URL&Appkey
+                    </Button>
+                    <Button variant="tertiary" size="md">
+                      사용자 가이드
+                    </Button>
+                    <Button variant="tertiary" size="md">
+                      퀵 가이드
+                    </Button>
                   </>
                 }
               />

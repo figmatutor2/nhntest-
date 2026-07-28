@@ -23,7 +23,13 @@ const SPACING: { token: string; widthClass: string }[] = [
   { token: "--spacing-50", widthClass: "w-50" },
 ];
 
-function SpacingRow({ token, widthClass }: { token: string; widthClass: string }) {
+function SpacingRow({
+  token,
+  widthClass,
+}: {
+  token: string;
+  widthClass: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [value, setValue] = useState("");
   useEffect(() => {
@@ -34,7 +40,10 @@ function SpacingRow({ token, widthClass }: { token: string; widthClass: string }
       <code className="type-caption-base w-30 shrink-0 text-text-secondary">
         {token.replace("--spacing-", "")}
       </code>
-      <div ref={ref} className={`h-16 shrink-0 rounded-2 bg-interactive-primary ${widthClass}`} />
+      <div
+        ref={ref}
+        className={`h-16 shrink-0 rounded-2 bg-interactive-primary ${widthClass}`}
+      />
       <span className="type-caption-base text-text-default">{value}</span>
     </div>
   );

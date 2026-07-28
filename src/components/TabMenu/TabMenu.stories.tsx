@@ -49,7 +49,11 @@ export const Interactive: Story = {
     const [active, setActive] = useState(0);
     return (
       <TabMenu
-        items={[{ label: "기본 정보" }, { label: "고급 설정" }, { label: "로그" }]}
+        items={[
+          { label: "기본 정보" },
+          { label: "고급 설정" },
+          { label: "로그" },
+        ]}
         activeIndex={active}
         onChange={setActive}
       />

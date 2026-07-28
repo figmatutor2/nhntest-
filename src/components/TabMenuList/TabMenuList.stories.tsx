@@ -28,7 +28,8 @@ const meta: Meta<typeof TabMenuList> = {
     },
     disabled: {
       control: "boolean",
-      description: "비활성. 텍스트 text/disabled, hover 비활성(네이티브 disabled)",
+      description:
+        "비활성. 텍스트 text/disabled, hover 비활성(네이티브 disabled)",
     },
     children: { control: "text", description: "탭 라벨" },
   },

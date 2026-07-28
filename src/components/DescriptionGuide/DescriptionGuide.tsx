@@ -54,10 +54,17 @@ export interface DescriptionGuideProps {
 }
 
 /** 헤더 표 셀 공통 유틸리티. */
-const TH = "border border-border-default bg-bg-subtle px-16 py-10 text-left type-body-base text-text-default whitespace-nowrap align-middle";
-const TD = "border border-border-default px-16 py-10 type-body-base text-text-secondary align-middle";
+const TH =
+  "border border-border-default bg-bg-subtle px-16 py-10 text-left type-body-base text-text-default whitespace-nowrap align-middle";
+const TD =
+  "border border-border-default px-16 py-10 type-body-base text-text-secondary align-middle";
 
-export function DescriptionGuide({ header, screen, markers, rows }: DescriptionGuideProps) {
+export function DescriptionGuide({
+  header,
+  screen,
+  markers,
+  rows,
+}: DescriptionGuideProps) {
   return (
     <div className="flex flex-col gap-24 bg-fill-white p-24">
       {/* 헤더 표 */}
@@ -73,7 +80,9 @@ export function DescriptionGuide({ header, screen, markers, rows }: DescriptionG
           </tr>
           <tr>
             <th className={TH}>LOCATION</th>
-            <td className={TD} colSpan={3}>{header.location}</td>
+            <td className={TD} colSpan={3}>
+              {header.location}
+            </td>
             <th className={TH}>화면구분</th>
             <td className={TD}>{header.screenKind}</td>
           </tr>
@@ -107,12 +116,19 @@ export function DescriptionGuide({ header, screen, markers, rows }: DescriptionG
                 </th>
                 <td className="border border-border-subtle px-16 py-12 align-top">
                   <div className="flex flex-col gap-12">
-                    <p className="type-body-large text-text-default">{r.title}</p>
+                    <p className="type-body-large text-text-default">
+                      {r.title}
+                    </p>
                     {r.sections.map((s) => (
                       <div key={s.heading} className="flex flex-col gap-4">
-                        <p className="type-body-base text-text-default">{s.heading}</p>
+                        <p className="type-body-base text-text-default">
+                          {s.heading}
+                        </p>
                         {s.items.map((item, i) => (
-                          <p key={i} className="type-body-small text-text-secondary">
+                          <p
+                            key={i}
+                            className="type-body-small text-text-secondary"
+                          >
                             - {item}
                           </p>
                         ))}

@@ -9,6 +9,7 @@ Figma 참조 없이 기존 토큰으로 컴포넌트를 만드는 표준 절차.
 에이전트를 결정적으로 호출**한다.
 
 ## 언제
+
 - Figma 링크 없이 코드/토큰만으로 만드는 신규 컴포넌트 또는 variant 추가.
 - Figma 링크가 있으면 `/figma-to-code`를 쓴다.
 
@@ -23,4 +24,5 @@ Figma 참조 없이 기존 토큰으로 컴포넌트를 만드는 표준 절차.
 4. **Evaluate** — 완료 선언 전 `/review-design`으로 검증 게이트 통과.
 
 ## 완료 기준
+
 - 컴포넌트 + `*.stories.tsx`(autodocs, variant 포함) 존재. 하드코딩 0건. `/review-design` PASS.

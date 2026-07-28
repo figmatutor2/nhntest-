@@ -35,7 +35,11 @@ export const 비밀번호재확인: Story = {
       screenKind: "Page",
     },
     screen: (
-      <img src={screenImg} alt="비밀번호 재확인 화면" className="block w-full" />
+      <img
+        src={screenImg}
+        alt="비밀번호 재확인 화면"
+        className="block w-full"
+      />
     ),
     markers: [
       { number: "01", top: "56%", left: "34%" },
@@ -54,7 +58,9 @@ export const 비밀번호재확인: Story = {
           },
           {
             heading: "2. 검증",
-            items: ["비밀번호 불일치 시 입력 필드 caution 상태 + 오류 문구 노출"],
+            items: [
+              "비밀번호 불일치 시 입력 필드 caution 상태 + 오류 문구 노출",
+            ],
           },
         ],
       },

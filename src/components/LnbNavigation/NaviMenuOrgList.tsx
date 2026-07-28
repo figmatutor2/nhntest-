@@ -27,11 +27,19 @@ type NaviMenuOrgListProps = {
   className?: string;
 };
 
-export function NaviMenuOrgList({ icon, label, href, className }: NaviMenuOrgListProps) {
+export function NaviMenuOrgList({
+  icon,
+  label,
+  href,
+  className,
+}: NaviMenuOrgListProps) {
   return (
     <a
       href={href}
-      className={["flex w-full items-center gap-15 bg-fill-white py-11 pl-30 pr-20 text-text-default", className]
+      className={[
+        "flex w-full items-center gap-15 bg-fill-white py-11 pl-30 pr-20 text-text-default",
+        className,
+      ]
         .filter(Boolean)
         .join(" ")}
       data-node-id="100:6072"

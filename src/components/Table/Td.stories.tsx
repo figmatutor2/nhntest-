@@ -29,7 +29,8 @@ const meta: Meta<typeof Td> = {
     state: {
       control: "inline-radio",
       options: ["default", "disabled", "selected"],
-      description: "셀 상태 (Figma 축 `state`). selected 는 행 단위(Table 소유).",
+      description:
+        "셀 상태 (Figma 축 `state`). selected 는 행 단위(Table 소유).",
     },
   },
   render: (args) => (
@@ -50,7 +51,9 @@ type Story = StoryObj<typeof Td>;
 export const Text: Story = { args: { type: "text", children: "ALL" } };
 
 /** checkbox · default(미체크). */
-export const CheckboxCell: Story = { args: { type: "checkbox", checkboxLabel: "행 선택" } };
+export const CheckboxCell: Story = {
+  args: { type: "checkbox", checkboxLabel: "행 선택" },
+};
 
 /** button · default — Button 재사용, 라벨 text/primary. */
 export const ButtonCell: Story = { args: { type: "button", children: "보기" } };

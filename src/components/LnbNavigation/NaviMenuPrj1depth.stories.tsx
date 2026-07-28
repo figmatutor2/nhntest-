@@ -44,7 +44,9 @@ const twoDepth = (
 );
 
 /** 접힘(default) — 헤더를 클릭하면 펼쳐진다. */
-export const Collapsed: Story = { render: (args) => <NaviMenuPrj1depth {...args}>{twoDepth}</NaviMenuPrj1depth> };
+export const Collapsed: Story = {
+  render: (args) => <NaviMenuPrj1depth {...args}>{twoDepth}</NaviMenuPrj1depth>,
+};
 
 /** 펼침(active) — 라벨 파랑 + arrow-up + 2depth 리스트. */
 export const Expanded: Story = {

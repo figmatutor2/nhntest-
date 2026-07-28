@@ -40,8 +40,10 @@ const ARROW: Record<ArrowDirection, { icon: IconName; label: string }> = {
   last: { icon: "chevron-double-right", label: "마지막 페이지" },
 };
 
-export interface PageArrowProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+export interface PageArrowProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "children"
+> {
   /** 화살표 방향 — 아이콘과 접근성 레이블을 결정한다. */
   direction: ArrowDirection;
 }

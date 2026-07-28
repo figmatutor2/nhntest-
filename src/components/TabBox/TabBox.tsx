@@ -39,7 +39,12 @@ export interface TabBoxProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: ReactNode;
 }
 
-export function TabBox({ active = false, className, children, ...rest }: TabBoxProps) {
+export function TabBox({
+  active = false,
+  className,
+  children,
+  ...rest
+}: TabBoxProps) {
   const state = active
     ? "bg-fill-white border-t-2 border-x-2 border-border-primary pt-6 pb-8"
     : "bg-bg-subtle py-8 hover:bg-interactive-light";

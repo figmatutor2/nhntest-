@@ -38,7 +38,11 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
           return (
             <li key={i} className="flex items-center gap-5">
               {i > 0 && (
-                <Icon name="chevron-right" className="text-icon-default" aria-hidden />
+                <Icon
+                  name="chevron-right"
+                  className="text-icon-default"
+                  aria-hidden
+                />
               )}
               <span
                 className="type-body-base text-text-default whitespace-nowrap"

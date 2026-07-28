@@ -9,6 +9,7 @@ description: 완료 전 검증 게이트를 실행한다. 하드코딩0/토큰�
 에이전트를 결정적으로 호출**한다. 코드는 수정하지 않고 PASS/FAIL만 판정한다.
 
 ## 언제
+
 - figma-implementer / component-builder / token-guardian 작업 직후, "완료" 선언 전 항상.
 - 이 게이트를 통과하지 못하면 작업은 미완이다(Goal-Driven Execution).
 
@@ -24,4 +25,5 @@ description: 완료 전 검증 게이트를 실행한다. 하드코딩0/토큰�
      되돌려 고친 뒤, 이 스킬을 다시 실행한다.
 
 ## 6개 게이트
+
 하드코딩 0 · 토큰 사용 · 범위 일치 · 빌드 · a11y · 스크린샷. 전부 PASS여야 RESULT=PASS.

@@ -61,7 +61,8 @@ const VARIANT: Record<ButtonVariant, { enabled: string; disabled: string }> = {
     disabled: "bg-fill-primary-01 text-static-white opacity-40",
   },
   secondary: {
-    enabled: "bg-fill-secondary-01 text-static-white hover:bg-fill-secondary-02",
+    enabled:
+      "bg-fill-secondary-01 text-static-white hover:bg-fill-secondary-02",
     disabled: "bg-fill-secondary-01 text-static-white opacity-40",
   },
   tertiary: {
@@ -121,7 +122,14 @@ export function Button({
     <button
       type={type}
       disabled={disabled}
-      className={[BASE, SIZE[size], LABEL[size], state, tertiaryLabel, className]
+      className={[
+        BASE,
+        SIZE[size],
+        LABEL[size],
+        state,
+        tertiaryLabel,
+        className,
+      ]
         .filter(Boolean)
         .join(" ")}
       data-node-id="106:4623"

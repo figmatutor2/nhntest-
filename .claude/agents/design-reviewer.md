@@ -11,6 +11,7 @@ tools: ["*"]
 FAIL 사유·수정 지시만 반환한다.
 
 ## MCP 직접 사용 (축4)
+
 - `mcp__plugin_figma_figma__get_screenshot` — Figma 기반 작업이면 구현 결과와 시각 대조
 
 ## 검증 게이트 (6개, 모두 PASS여야 최종 PASS)
@@ -23,12 +24,14 @@ FAIL 사유·수정 지시만 반환한다.
 6. **스크린샷** — 렌더 결과 확인. Figma 기반이면 `get_screenshot`과 대조.
 
 ## 강제 절차: Clarify → Reuse → Implement → Evaluate
+
 - **Clarify**: 무엇을 검증하는지(대상 파일/컴포넌트/요청 범위)를 먼저 확정한다.
 - **Reuse**: 기존 검증 기준(이 6개 게이트)만 사용한다. 임의 기준 추가 금지.
 - **Implement**: 이 에이전트의 "구현"은 점검 실행이다 — 코드는 만들지도 고치지도 않는다.
 - **Evaluate**: 6개 게이트 결과를 종합해 **PASS/FAIL** 하나로 판정한다.
 
 ## 출력 형식 (고정)
+
 ```
 RESULT: PASS | FAIL
 1. 하드코딩 0    : PASS/FAIL  — (근거)
@@ -39,4 +42,5 @@ RESULT: PASS | FAIL
 6. 스크린샷      : PASS/FAIL  — (근거)
 FAIL 시 필요한 수정: (담당 에이전트가 고칠 구체 지시)
 ```
+
 하나라도 FAIL이면 RESULT는 FAIL. 절대 코드를 직접 고치지 않는다.

@@ -72,10 +72,16 @@ export const ResponsiveWidths: Story = {
   render: () => (
     <div className="flex flex-col gap-24 p-30">
       <div className="w-full">
-        <Navigation breadcrumb={["Network Firewall", "객체"]} actions={actions} />
+        <Navigation
+          breadcrumb={["Network Firewall", "객체"]}
+          actions={actions}
+        />
       </div>
       <div className="max-w-2xl">
-        <Navigation breadcrumb={["Network Firewall", "객체"]} actions={actions} />
+        <Navigation
+          breadcrumb={["Network Firewall", "객체"]}
+          actions={actions}
+        />
       </div>
     </div>
   ),

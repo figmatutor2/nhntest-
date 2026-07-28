@@ -38,11 +38,17 @@ export function TabBoxGroup({
     <div
       role="group"
       aria-label={ariaLabel}
-      className={["flex items-start gap-2", className].filter(Boolean).join(" ")}
+      className={["flex items-start gap-2", className]
+        .filter(Boolean)
+        .join(" ")}
       data-node-id="137:7411"
     >
       {items.map((label, i) => (
-        <TabBox key={i} active={i === activeIndex} onClick={() => onChange?.(i)}>
+        <TabBox
+          key={i}
+          active={i === activeIndex}
+          onClick={() => onChange?.(i)}
+        >
           {label}
         </TabBox>
       ))}

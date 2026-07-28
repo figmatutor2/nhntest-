@@ -44,7 +44,12 @@ const meta: Meta<typeof Button> = {
     },
     trailingIcon: {
       control: "select",
-      options: [undefined, "chevron-double-left", "chevron-double-right", "plus"],
+      options: [
+        undefined,
+        "chevron-double-left",
+        "chevron-double-right",
+        "plus",
+      ],
       description: "레이블 뒤 아이콘(선택)",
     },
     children: { control: "text", description: "버튼 레이블" },

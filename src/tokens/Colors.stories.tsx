@@ -149,7 +149,8 @@ function Swatch({ token, prefix }: { token: string; prefix: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [hex, setHex] = useState("");
   useEffect(() => {
-    if (ref.current) setHex(toHex(getComputedStyle(ref.current).backgroundColor));
+    if (ref.current)
+      setHex(toHex(getComputedStyle(ref.current).backgroundColor));
   }, []);
   return (
     <div className="flex items-center gap-8">
@@ -159,14 +160,24 @@ function Swatch({ token, prefix }: { token: string; prefix: string }) {
         style={{ backgroundColor: `var(${token})` }}
       />
       <div className="min-w-0">
-        <div className="type-caption-base text-text-default">{token.replace(prefix, "")}</div>
+        <div className="type-caption-base text-text-default">
+          {token.replace(prefix, "")}
+        </div>
         <div className="type-caption-small text-text-secondary">{hex}</div>
       </div>
     </div>
   );
 }
 
-function Group({ label, tokens, prefix }: { label: string; tokens: string[]; prefix: string }) {
+function Group({
+  label,
+  tokens,
+  prefix,
+}: {
+  label: string;
+  tokens: string[];
+  prefix: string;
+}) {
   return (
     <section className="mb-24">
       <h3 className="type-body-base mb-8 text-text-primary">{label}</h3>
@@ -184,11 +195,23 @@ function ColorsView() {
     <div className="bg-bg-canvas p-24">
       <h2 className="type-heading-2 mb-16 text-text-default">Semantic</h2>
       {SEMANTIC.map((g) => (
-        <Group key={g.label} label={g.label} tokens={g.tokens} prefix="--color-" />
+        <Group
+          key={g.label}
+          label={g.label}
+          tokens={g.tokens}
+          prefix="--color-"
+        />
       ))}
-      <h2 className="type-heading-2 mt-24 mb-16 text-text-default">Primitives · palette</h2>
+      <h2 className="type-heading-2 mt-24 mb-16 text-text-default">
+        Primitives · palette
+      </h2>
       {PALETTE.map((g) => (
-        <Group key={g.label} label={g.label} tokens={g.tokens} prefix="--palette-" />
+        <Group
+          key={g.label}
+          label={g.label}
+          tokens={g.tokens}
+          prefix="--palette-"
+        />
       ))}
     </div>
   );

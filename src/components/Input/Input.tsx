@@ -37,8 +37,10 @@ import { useId, type InputHTMLAttributes } from "react";
 const BASE =
   "h-32 min-w-180 px-12 py-6 rounded-2 border border-solid type-caption-base text-text-default";
 
-export interface InputProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
+export interface InputProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "size"
+> {
   /** 접근성 레이블(시각적 숨김 <label> 로 연결). 미지정 시 aria-label 등을 직접 넘긴다. */
   label?: string;
   /** 검증 오류(caution) 상태 — aria-invalid 연결 + border/status-critical. */

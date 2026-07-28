@@ -43,10 +43,12 @@ export const Viewport1920: Story = {
 export const WidthResponsive: Story = {
   render: () => (
     <div className="flex flex-col gap-24">
-      <div style={{ inlineSize: "1440px" }}>{/* token-exempt: 대표 뷰포트 폭 1440 데모(컴포넌트는 w-full) */}
+      <div style={{ inlineSize: "1440px" }}>
+        {/* token-exempt: 대표 뷰포트 폭 1440 데모(컴포넌트는 w-full) */}
         <NhncloudGnb />
       </div>
-      <div style={{ inlineSize: "1024px" }}>{/* token-exempt: 대표 뷰포트 폭 1024 데모(컴포넌트는 w-full) */}
+      <div style={{ inlineSize: "1024px" }}>
+        {/* token-exempt: 대표 뷰포트 폭 1024 데모(컴포넌트는 w-full) */}
         <NhncloudGnb />
       </div>
     </div>

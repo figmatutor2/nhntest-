@@ -35,8 +35,10 @@ import { Icon } from "../icons/Icon";
 const BASE =
   "inline-flex items-center gap-4 min-w-117 pl-12 pr-6 py-6 rounded-2 border border-solid text-left text-icon-default cursor-pointer disabled:cursor-not-allowed";
 
-export interface DropdownProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+export interface DropdownProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "children"
+> {
   /** 트리거에 표시할 레이블. */
   label?: ReactNode;
   /** 검증 오류(caution) 상태 — aria-invalid 연결 + border/caution. */

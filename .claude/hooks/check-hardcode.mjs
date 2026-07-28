@@ -107,7 +107,8 @@ async function main() {
   const violations = scan(content);
   if (violations.length === 0) process.exit(0);
 
-  const header = `\n⛔ 하드코딩 차단 (강제 계약 레이어 3) — ${path}\n` +
+  const header =
+    `\n⛔ 하드코딩 차단 (강제 계약 레이어 3) — ${path}\n` +
     `토큰 외 시각 값 ${violations.length}건. 모든 시각 값은 src/tokens 토큰만 사용해야 합니다.\n`;
   const body = violations
     .map((v) => `  L${v.line}  [${v.rule.id}] "${v.match}"  →  ${v.rule.hint}`)

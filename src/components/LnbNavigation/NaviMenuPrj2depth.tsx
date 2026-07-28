@@ -31,7 +31,12 @@ type NaviMenuPrj2depthProps = {
   className?: string;
 };
 
-export function NaviMenuPrj2depth({ label, active = false, onClick, className }: NaviMenuPrj2depthProps) {
+export function NaviMenuPrj2depth({
+  label,
+  active = false,
+  onClick,
+  className,
+}: NaviMenuPrj2depthProps) {
   return (
     <button
       type="button"

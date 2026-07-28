@@ -23,8 +23,10 @@
 
 import type { ButtonHTMLAttributes } from "react";
 
-export interface AccountMenuItemProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+export interface AccountMenuItemProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "children"
+> {
   /** 항목에 표시할 라벨. */
   label: string;
 }

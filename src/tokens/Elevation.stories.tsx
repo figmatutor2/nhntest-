@@ -17,7 +17,9 @@ function ShadowCard({ token }: { token: string }) {
         style={{ boxShadow: `var(${token})` }}
       />
       <div className="min-w-0">
-        <div className="type-body-base text-text-default">{token.replace("--shadow-", "shadow/")}</div>
+        <div className="type-body-base text-text-default">
+          {token.replace("--shadow-", "shadow/")}
+        </div>
         <div className="type-caption-small text-text-secondary">{value}</div>
       </div>
     </div>
@@ -32,15 +34,25 @@ function ElevationView() {
 
   return (
     <div className="bg-bg-canvas p-24">
-      <h2 className="type-heading-2 mb-16 text-text-default">Elevation · shadow</h2>
+      <h2 className="type-heading-2 mb-16 text-text-default">
+        Elevation · shadow
+      </h2>
       {tokens === null ? null : tokens.length === 0 ? (
         <div className="rounded-2 border border-border-default bg-bg-surface p-24">
-          <p className="type-body-base text-text-default">정의된 그림자 토큰이 없습니다.</p>
+          <p className="type-body-base text-text-default">
+            정의된 그림자 토큰이 없습니다.
+          </p>
           <p className="type-body-small mt-8 text-text-secondary">
-            Figma “Tokens” 노드에는 Shadow/Elevation 가이드가 없어 추출할 원천이 없습니다.
-            <code className="type-caption-base mx-4 text-text-primary">shadows.tokens.css</code>
-            에 <code className="type-caption-base text-text-primary">--shadow-*</code> 토큰이 추가되면 이
-            화면에 자동으로 표시됩니다.
+            Figma “Tokens” 노드에는 Shadow/Elevation 가이드가 없어 추출할 원천이
+            없습니다.
+            <code className="type-caption-base mx-4 text-text-primary">
+              shadows.tokens.css
+            </code>
+            에{" "}
+            <code className="type-caption-base text-text-primary">
+              --shadow-*
+            </code>{" "}
+            토큰이 추가되면 이 화면에 자동으로 표시됩니다.
           </p>
         </div>
       ) : (

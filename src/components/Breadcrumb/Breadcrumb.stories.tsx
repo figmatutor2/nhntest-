@@ -17,7 +17,10 @@ const meta: Meta<typeof Breadcrumb> = {
     },
   },
   argTypes: {
-    items: { control: "object", description: "depth 라벨 목록(첫=최상위, 끝=현재 페이지)" },
+    items: {
+      control: "object",
+      description: "depth 라벨 목록(첫=최상위, 끝=현재 페이지)",
+    },
   },
 };
 export default meta;

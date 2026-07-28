@@ -26,7 +26,10 @@ const meta: Meta<typeof LnbNavigation> = {
     orgTitle: { control: "text", description: "Org 섹션 제목" },
     orgItems: { control: "object", description: "Org 서비스 목록" },
     projectTitle: { control: "text", description: "Prj 섹션 제목" },
-    projectItems: { control: "object", description: "Prj 1depth 목록(펼치면 2depth 노출)" },
+    projectItems: {
+      control: "object",
+      description: "Prj 1depth 목록(펼치면 2depth 노출)",
+    },
     footerLabel: { control: "text", description: "하단 고정 항목 라벨" },
     footerItems: { control: "object", description: "하단 항목의 2depth 목록" },
   },
@@ -58,10 +61,20 @@ export const Expanded: Story = {
       {
         label: "label",
         defaultExpanded: true,
-        items: [{ label: "Auto Scale", active: true }, { label: "Auto Scale" }, { label: "Auto Scale" }],
+        items: [
+          { label: "Auto Scale", active: true },
+          { label: "Auto Scale" },
+          { label: "Auto Scale" },
+        ],
       },
-      { label: "label", items: [{ label: "Auto Scale" }, { label: "Auto Scale" }] },
-      { label: "label", items: [{ label: "Auto Scale" }, { label: "Auto Scale" }] },
+      {
+        label: "label",
+        items: [{ label: "Auto Scale" }, { label: "Auto Scale" }],
+      },
+      {
+        label: "label",
+        items: [{ label: "Auto Scale" }, { label: "Auto Scale" }],
+      },
     ],
   },
 };

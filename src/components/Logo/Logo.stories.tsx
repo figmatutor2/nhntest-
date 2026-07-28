@@ -20,7 +20,8 @@ const meta: Meta<typeof Logo> = {
   argTypes: {
     className: {
       control: "text",
-      description: "기본 크기·색상 유틸리티에 덧붙이는 추가 Tailwind 토큰 클래스",
+      description:
+        "기본 크기·색상 유틸리티에 덧붙이는 추가 Tailwind 토큰 클래스",
     },
   },
 };

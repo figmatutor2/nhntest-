@@ -6,15 +6,15 @@
 
 ## 파일 구조
 
-| 파일 | 카테고리 | 생성되는 유틸리티(예) |
-|------|----------|------------------------|
+| 파일                    | 카테고리                               | 생성되는 유틸리티(예)                               |
+| ----------------------- | -------------------------------------- | --------------------------------------------------- |
 | `color.tokens.css`      | 색 (surface/text/border/accent/status) | `bg-bg-base`, `text-fg-muted`, `border-border-base` |
-| `spacing.tokens.css`    | 간격 (t-shirt scale) | `p-md`, `gap-lg`, `m-xl` |
-| `radius.tokens.css`     | 라운드 | `rounded-md`, `rounded-full` |
-| `typography.tokens.css` | 폰트 패밀리/사이즈/굵기 | `font-sans`, `text-base`, `font-semibold` |
-| `shadow.tokens.css`     | 그림자/엘리베이션 | `shadow-sm`, `shadow-lg` |
-| `breakpoint.tokens.css` | 반응형 브레이크포인트 | `sm:`, `md:`, `lg:` |
-| `design-tokens.css`     | **집약 엔트리** — 위 전부를 `@import` | (import 전용) |
+| `spacing.tokens.css`    | 간격 (t-shirt scale)                   | `p-md`, `gap-lg`, `m-xl`                            |
+| `radius.tokens.css`     | 라운드                                 | `rounded-md`, `rounded-full`                        |
+| `typography.tokens.css` | 폰트 패밀리/사이즈/굵기                | `font-sans`, `text-base`, `font-semibold`           |
+| `shadow.tokens.css`     | 그림자/엘리베이션                      | `shadow-sm`, `shadow-lg`                            |
+| `breakpoint.tokens.css` | 반응형 브레이크포인트                  | `sm:`, `md:`, `lg:`                                 |
+| `design-tokens.css`     | **집약 엔트리** — 위 전부를 `@import`  | (import 전용)                                       |
 
 `src/index.css`는 `design-tokens.css` 하나만 import 하면 된다.
 
@@ -26,6 +26,7 @@
 - ❌ `--color-gray-500`, `--color-indigo`, `--spacing-16px`, `--blue`
 
 패턴: `--<category>-<role>[-<variant>]`
+
 - category: `color` · `spacing` · `radius` · `text`/`font` · `shadow` · `breakpoint`
 - role(color): `bg-*` (surface) · `fg-*` (text) · `border-*` · `accent-*` · `danger/success/warning-*`
 - variant: `base` · `muted` · `subtle` · `hover` · `strong` 등 상태/강도

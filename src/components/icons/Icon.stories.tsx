@@ -80,7 +80,9 @@ export const Gallery: Story = {
           >
             <Icon name={n} />
             <span className="type-caption-base text-text-default">{n}</span>
-            <span className="type-caption-small text-text-secondary">{FIGMA_NAMES[n]}</span>
+            <span className="type-caption-small text-text-secondary">
+              {FIGMA_NAMES[n]}
+            </span>
           </div>
         ))}
       </div>

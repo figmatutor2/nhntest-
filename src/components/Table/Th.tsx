@@ -31,7 +31,13 @@ export interface ThProps extends ThHTMLAttributes<HTMLTableCellElement> {
 const BASE =
   "bg-bg-subtle text-text-default type-caption-base text-center align-middle border border-bg-muted px-12 py-10";
 
-export function Th({ type = "text", scope = "col", className, children, ...rest }: ThProps) {
+export function Th({
+  type = "text",
+  scope = "col",
+  className,
+  children,
+  ...rest
+}: ThProps) {
   return (
     <th
       scope={scope}

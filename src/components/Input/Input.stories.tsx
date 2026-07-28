@@ -51,10 +51,14 @@ export const Default: Story = {};
 export const WithValue: Story = { args: { defaultValue: "인스턴스-01" } };
 
 /** caution — 검증 오류. `invalid`가 aria-invalid로 연결되고 보더가 border/status-critical. */
-export const Caution: Story = { args: { invalid: true, defaultValue: "잘못된 값" } };
+export const Caution: Story = {
+  args: { invalid: true, defaultValue: "잘못된 값" },
+};
 
 /** 비활성 — surface 배경 + opacity-40, 네이티브 disabled. */
-export const Disabled: Story = { args: { disabled: true, defaultValue: "수정 불가" } };
+export const Disabled: Story = {
+  args: { disabled: true, defaultValue: "수정 불가" },
+};
 
 /**
  * 상태 매트릭스 — Figma node 134-4515 의 4종 배치와 대조(입력값 없는 빈 상태).

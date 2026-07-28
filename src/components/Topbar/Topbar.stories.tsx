@@ -12,8 +12,14 @@ import { Topbar } from "./Topbar";
  */
 const VIEWPORTS = {
   w1920: { name: "1920 · FHD", styles: { width: "1920px", height: "120px" } }, // token-exempt: 뷰포트 테스트 폭
-  w1440: { name: "1440 · Laptop", styles: { width: "1440px", height: "120px" } }, // token-exempt: 뷰포트 테스트 폭
-  w1024: { name: "1024 · Tablet", styles: { width: "1024px", height: "120px" } }, // token-exempt: 뷰포트 테스트 폭
+  w1440: {
+    name: "1440 · Laptop",
+    styles: { width: "1440px", height: "120px" },
+  }, // token-exempt: 뷰포트 테스트 폭
+  w1024: {
+    name: "1024 · Tablet",
+    styles: { width: "1024px", height: "120px" },
+  }, // token-exempt: 뷰포트 테스트 폭
 };
 
 const meta: Meta<typeof Topbar> = {
@@ -29,7 +35,10 @@ const meta: Meta<typeof Topbar> = {
     },
   },
   argTypes: {
-    tabs: { control: "object", description: "좌측 서비스 탭 목록(사이 Divider 자동 삽입)" },
+    tabs: {
+      control: "object",
+      description: "좌측 서비스 탭 목록(사이 Divider 자동 삽입)",
+    },
     logoHref: { control: "text", description: "로고 이동 경로" },
     region: { control: "text", description: "우측 메뉴 리전" },
     language: { control: "text", description: "우측 메뉴 언어" },

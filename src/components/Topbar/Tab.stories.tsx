@@ -23,7 +23,10 @@ const meta: Meta<typeof Tab> = {
       description: "탭 크기·구조 변형",
     },
     label: { control: "text", description: "탭 라벨" },
-    icon: { control: "text", description: "선두 아이콘 이름(lg·md). 미지정 시 type 기본값" },
+    icon: {
+      control: "text",
+      description: "선두 아이콘 이름(lg·md). 미지정 시 type 기본값",
+    },
     className: { control: "text", description: "추가 Tailwind 토큰 클래스" },
   },
   args: { label: "label" },
@@ -64,7 +67,9 @@ export const States: Story = {
       <style>{`.states-demo .is-hover{color:var(--color-text-primary)}`}</style>
       {(["lg", "md", "sm"] as const).map((t) => (
         <div key={t} className="flex items-center gap-16">
-          <span className="type-caption-base w-24 text-text-secondary">{t}</span>
+          <span className="type-caption-base w-24 text-text-secondary">
+            {t}
+          </span>
           <Tab type={t} label="label" />
           <Tab type={t} label="label" className="is-hover" />
         </div>

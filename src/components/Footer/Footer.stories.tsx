@@ -13,8 +13,14 @@ import { Footer } from "./Footer";
  */
 const VIEWPORTS = {
   w1920: { name: "1920 · FHD", styles: { width: "1920px", height: "160px" } }, // token-exempt: 뷰포트 테스트 폭(브라우저 크기)
-  w1440: { name: "1440 · Laptop", styles: { width: "1440px", height: "160px" } }, // token-exempt: 뷰포트 테스트 폭(브라우저 크기)
-  w1024: { name: "1024 · Tablet", styles: { width: "1024px", height: "160px" } }, // token-exempt: 뷰포트 테스트 폭(브라우저 크기)
+  w1440: {
+    name: "1440 · Laptop",
+    styles: { width: "1440px", height: "160px" },
+  }, // token-exempt: 뷰포트 테스트 폭(브라우저 크기)
+  w1024: {
+    name: "1024 · Tablet",
+    styles: { width: "1024px", height: "160px" },
+  }, // token-exempt: 뷰포트 테스트 폭(브라우저 크기)
 };
 
 const meta: Meta<typeof Footer> = {

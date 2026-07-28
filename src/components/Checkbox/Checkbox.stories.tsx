@@ -26,9 +26,15 @@ const meta: Meta<typeof Checkbox> = {
     defaultChecked: false,
   },
   argTypes: {
-    danger: { control: "boolean", description: "위험(검증 실패) 스타일 (Figma state=danger)" },
+    danger: {
+      control: "boolean",
+      description: "위험(검증 실패) 스타일 (Figma state=danger)",
+    },
     disabled: { control: "boolean", description: "비활성 (네이티브 disabled)" },
-    defaultChecked: { control: "boolean", description: "초기 체크 여부 (Figma state=active)" },
+    defaultChecked: {
+      control: "boolean",
+      description: "초기 체크 여부 (Figma state=active)",
+    },
     label: { control: "text", description: "체크박스 라벨(선택)" },
   },
 };

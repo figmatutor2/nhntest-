@@ -23,7 +23,10 @@ const meta: Meta<typeof TabBox> = {
     },
   },
   argTypes: {
-    active: { control: "boolean", description: "선택 상태(aria-pressed). white 배경 + primary 테두리" },
+    active: {
+      control: "boolean",
+      description: "선택 상태(aria-pressed). white 배경 + primary 테두리",
+    },
     children: { control: "text", description: "토글 라벨" },
   },
   args: { children: "포트" },

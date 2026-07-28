@@ -60,7 +60,9 @@ export function NaviMenuPrj1depth({
           <Icon name={expanded ? "arrow-up" : "arrow-down"} />
         </span>
       </button>
-      {expanded && hasChildren ? <div className="flex w-full flex-col">{children}</div> : null}
+      {expanded && hasChildren ? (
+        <div className="flex w-full flex-col">{children}</div>
+      ) : null}
     </div>
   );
 }

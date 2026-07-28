@@ -43,7 +43,11 @@ export const OrgList: Story = {
   render: () => (
     <div className="flex w-full flex-col">
       <NaviMenuOrgList icon="dooray" label="Dooray" href="#" />
-      <NaviMenuOrgList icon="online-contact" label="DooOnline Contactray" href="#" />
+      <NaviMenuOrgList
+        icon="online-contact"
+        label="DooOnline Contactray"
+        href="#"
+      />
       <NaviMenuOrgList icon="workplace-erp" label="ERP" href="#" />
       <NaviMenuOrgList icon="cloudtrail" label="Cloud Trail" href="#" />
     </div>

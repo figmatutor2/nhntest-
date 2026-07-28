@@ -31,7 +31,11 @@ export interface NavigationProps {
   className?: string;
 }
 
-export function Navigation({ breadcrumb, actions, className }: NavigationProps) {
+export function Navigation({
+  breadcrumb,
+  actions,
+  className,
+}: NavigationProps) {
   return (
     <div
       className={["flex w-full items-center gap-10 bg-bg-canvas", className]

@@ -6,23 +6,26 @@ Figma 디자인 시스템을 **토큰 기반 React 컴포넌트**로 변환하�
 
 모든 토큰은 `src/tokens/*.tokens.css`에 Tailwind v4 `@theme`로 정의된 SSOT다. Storybook의 각 `*.stories.tsx`가 토큰을 시각화한다.
 
-| 토큰 | 파일 | 내용 |
-|------|------|------|
-| Colors | `colors.tokens.css` | 브랜드·시맨틱 색(interactive/text/bg/border 등). 액션 전용 `brand-primary` 등 맥락별 시맨틱 유틸. |
-| Spacing | `spacing.tokens.css` | 8그리드 스케일 + Figma 프레임에서 유래한 비그리드 raw 값(각 값에 출처 주석). |
-| Radius | `radius.tokens.css` | 라운드(버튼 pill, 입력, 카드 등) 반경 토큰. |
-| Typography | `typography.tokens.css` | `type-*` @utility(display/body/caption 등) — 폰트·크기·행간 합성. |
-| Shadows | `shadows.tokens.css` | Elevation. 현재 `shadow-modal`(Modal drop-shadow 스펙에서 직접 유래)만 정의. |
+| 토큰       | 파일                    | 내용                                                                                              |
+| ---------- | ----------------------- | ------------------------------------------------------------------------------------------------- |
+| Colors     | `colors.tokens.css`     | 브랜드·시맨틱 색(interactive/text/bg/border 등). 액션 전용 `brand-primary` 등 맥락별 시맨틱 유틸. |
+| Spacing    | `spacing.tokens.css`    | 8그리드 스케일 + Figma 프레임에서 유래한 비그리드 raw 값(각 값에 출처 주석).                      |
+| Radius     | `radius.tokens.css`     | 라운드(버튼 pill, 입력, 카드 등) 반경 토큰.                                                       |
+| Typography | `typography.tokens.css` | `type-*` @utility(display/body/caption 등) — 폰트·크기·행간 합성.                                 |
+| Shadows    | `shadows.tokens.css`    | Elevation. 현재 `shadow-modal`(Modal drop-shadow 스펙에서 직접 유래)만 정의.                      |
 
 ## 컴포넌트 목록
 
 ### Nhncloud 퍼블릭 존
+
 `LogoNhncloud` · `NhncloudGnb`(페이지 레벨 GNB 바) · `TextInput` · `RoundButton`(pill) · `Modal`(서버 보안 점검 다이얼로그)
 
 ### 콘솔 존
+
 `Topbar` · `LnbNavigation`(사이드 네비) · `Navigation` · `TabMenu` / `TabMenuList` · `TabBox` / `TabBoxGroup` · `Table` / `TableControls` · `Pagination` · `Footer` · `Breadcrumb` · `Toolbar` · `Button` · `Dropdown` · `Input` · `Logo` · `AccountMenu`(계정 드롭다운) · 공통 원자(`Checkbox` · `Divider` · `icons`) · `DescriptionGuide`(화면설계서 산출물)
 
 ### 페이지
+
 `ConsolePage`(콘솔 리소스 목록 조립) · `PasswordConfirmPage`(비밀번호 재확인). `App.tsx`가 라우터 없이 두 화면을 상태 전환으로 렌더한다 — 콘솔 계정 드롭다운에서 [회원 정보] 선택 시 재확인 페이지로 이동.
 
 ## 실행 방법

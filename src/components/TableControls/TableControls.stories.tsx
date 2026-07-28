@@ -28,7 +28,10 @@ const meta: Meta<typeof TableControls> = {
   argTypes: {
     count: { control: "number", description: '"총 N 개"로 표시할 항목 수' },
     columnLabel: { control: "text", description: "검색 기준 드롭다운 레이블" },
-    pageSizeLabel: { control: "text", description: "페이지 크기 드롭다운 레이블" },
+    pageSizeLabel: {
+      control: "text",
+      description: "페이지 크기 드롭다운 레이블",
+    },
     deleteDisabled: {
       control: "boolean",
       description: "삭제 버튼 비활성(선택 항목이 있을 때 활성)",

@@ -169,7 +169,13 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   size?: number;
 }
 
-export function Icon({ name, title, size = DEFAULT_ICON_SIZE, className, ...rest }: IconProps) {
+export function Icon({
+  name,
+  title,
+  size = DEFAULT_ICON_SIZE,
+  className,
+  ...rest
+}: IconProps) {
   return (
     <svg
       width={size}

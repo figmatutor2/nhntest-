@@ -26,8 +26,10 @@
 
 import type { ButtonHTMLAttributes } from "react";
 
-export interface PageIndicatorProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+export interface PageIndicatorProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "children"
+> {
   /** 셀에 표시할 페이지 번호. */
   page: number;
   /** 현재 페이지(active) 여부 — 파란 배경 + 흰 텍스트 + aria-current. */

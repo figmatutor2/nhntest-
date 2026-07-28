@@ -65,11 +65,14 @@ export function Table({
   onSelectionChange,
   caption,
 }: TableProps) {
-  const [selected, setSelected] = useState<Set<string>>(() => new Set(defaultSelected));
+  const [selected, setSelected] = useState<Set<string>>(
+    () => new Set(defaultSelected),
+  );
 
   const selectableRows = rows.filter((r) => !r.disabled);
   const allSelected =
-    selectableRows.length > 0 && selectableRows.every((r) => selected.has(r.id));
+    selectableRows.length > 0 &&
+    selectableRows.every((r) => selected.has(r.id));
 
   const commit = (next: Set<string>) => {
     setSelected(next);
@@ -92,7 +95,8 @@ export function Table({
     commit(next);
   };
 
-  const rowName = (row: TableRow) => String(row.cells[columns[0]?.key] ?? row.id);
+  const rowName = (row: TableRow) =>
+    String(row.cells[columns[0]?.key] ?? row.id);
 
   return (
     <table className="w-full border-collapse" data-node-id="137:8059">

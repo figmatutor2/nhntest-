@@ -39,8 +39,10 @@ export type TdState = "default" | "disabled" | "selected";
 /** button 기본 상태의 강조 톤. primary=진한 파랑, info=옅은 파랑. */
 export type TdButtonTone = "primary" | "info";
 
-export interface TdProps
-  extends Omit<TdHTMLAttributes<HTMLTableCellElement>, "onClick"> {
+export interface TdProps extends Omit<
+  TdHTMLAttributes<HTMLTableCellElement>,
+  "onClick"
+> {
   /** 셀 유형. 기본 text. */
   type?: TdType;
   /** 셀 상태. 기본 default. */
@@ -95,7 +97,9 @@ export function Td({
   className,
   ...rest
 }: TdProps) {
-  const base = [CELL_BASE, cellBg(type, state), className].filter(Boolean).join(" ");
+  const base = [CELL_BASE, cellBg(type, state), className]
+    .filter(Boolean)
+    .join(" ");
 
   if (type === "checkbox") {
     return (
@@ -133,7 +137,10 @@ export function Td({
   }
 
   return (
-    <td className={[base, "type-caption-base", TEXT_COLOR[state]].join(" ")} {...rest}>
+    <td
+      className={[base, "type-caption-base", TEXT_COLOR[state]].join(" ")}
+      {...rest}
+    >
       {children}
     </td>
   );

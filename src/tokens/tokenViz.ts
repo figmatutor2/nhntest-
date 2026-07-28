@@ -6,7 +6,9 @@
 
 /** :root 에 선언된 커스텀 프로퍼티의 계산값을 이름으로 읽는다. */
 export function readVar(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
 }
 
 /**

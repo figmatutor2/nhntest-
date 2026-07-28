@@ -34,12 +34,67 @@ const columns: TableColumn[] = [
 ];
 
 const rows: TableRow[] = [
-  { id: "all", cells: { name: "ALL", type: "포트", protocol: "ALL", port: "ALL", view: "보기" } },
-  { id: "all-tcp", cells: { name: "ALL TCP", type: "포트", protocol: "TCP", port: "1-6535", view: "보기" } },
-  { id: "all-udp", cells: { name: "ALL UDP", type: "포트", protocol: "UDP", port: "1-6535", view: "보기" } },
-  { id: "all-lcmp", cells: { name: "ALL LCMP", type: "포트", protocol: "LCMP", port: "ALL", view: "보기", edit: "수정" } },
-  { id: "port-test", cells: { name: "port-test", type: "포트", protocol: "TCP", port: "3389", view: "보기" } },
-  { id: "range-test", cells: { name: "randge-test", type: "범위", protocol: "TCP", port: "5000 - 6000", view: "보기" } },
+  {
+    id: "all",
+    cells: {
+      name: "ALL",
+      type: "포트",
+      protocol: "ALL",
+      port: "ALL",
+      view: "보기",
+    },
+  },
+  {
+    id: "all-tcp",
+    cells: {
+      name: "ALL TCP",
+      type: "포트",
+      protocol: "TCP",
+      port: "1-6535",
+      view: "보기",
+    },
+  },
+  {
+    id: "all-udp",
+    cells: {
+      name: "ALL UDP",
+      type: "포트",
+      protocol: "UDP",
+      port: "1-6535",
+      view: "보기",
+    },
+  },
+  {
+    id: "all-lcmp",
+    cells: {
+      name: "ALL LCMP",
+      type: "포트",
+      protocol: "LCMP",
+      port: "ALL",
+      view: "보기",
+      edit: "수정",
+    },
+  },
+  {
+    id: "port-test",
+    cells: {
+      name: "port-test",
+      type: "포트",
+      protocol: "TCP",
+      port: "3389",
+      view: "보기",
+    },
+  },
+  {
+    id: "range-test",
+    cells: {
+      name: "randge-test",
+      type: "범위",
+      protocol: "TCP",
+      port: "5000 - 6000",
+      view: "보기",
+    },
+  },
 ];
 
 /** 기본 — 시안 6행 재현. 체크박스로 행을 선택하면 해당 행이 강조된다. */
@@ -49,7 +104,12 @@ export const Default: Story = {
 
 /** 초기 선택 — defaultSelected 로 특정 행을 미리 선택(선택 행 강조 확인). */
 export const PreSelected: Story = {
-  args: { columns, rows, defaultSelected: ["all-lcmp"], caption: "보안 규칙 목록" },
+  args: {
+    columns,
+    rows,
+    defaultSelected: ["all-lcmp"],
+    caption: "보안 규칙 목록",
+  },
 };
 
 /** 선택 불가 열 — selectable=false 로 체크박스 열을 숨긴다. */

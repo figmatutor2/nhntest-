@@ -21,7 +21,8 @@ const meta: Meta<typeof Divider> = {
     orientation: {
       control: "inline-radio",
       options: ["vertical", "horizontal"],
-      description: "선 방향. vertical=세로선(가로 배치 구분), horizontal=가로선(세로 배치 구분)",
+      description:
+        "선 방향. vertical=세로선(가로 배치 구분), horizontal=가로선(세로 배치 구분)",
     },
     className: {
       control: "text",

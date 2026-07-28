@@ -22,10 +22,16 @@ type NaviMenuOrgTitleProps = {
   className?: string;
 };
 
-export function NaviMenuOrgTitle({ children, className }: NaviMenuOrgTitleProps) {
+export function NaviMenuOrgTitle({
+  children,
+  className,
+}: NaviMenuOrgTitleProps) {
   return (
     <div
-      className={["type-body-base w-full bg-fill-white px-30 py-20 text-text-default", className]
+      className={[
+        "type-body-base w-full bg-fill-white px-30 py-20 text-text-default",
+        className,
+      ]
         .filter(Boolean)
         .join(" ")}
       data-node-id="100:6054"

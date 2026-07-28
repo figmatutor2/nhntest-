@@ -114,7 +114,10 @@ export const DEFAULT_MODAL_NOTICES: string[] = [
 ];
 
 /** 시안(node 329-1587)의 기본 스텝 라벨. */
-export const DEFAULT_MODAL_STEPS: string[] = ["결제 수단 등록", "조직/프로젝트 확인"];
+export const DEFAULT_MODAL_STEPS: string[] = [
+  "결제 수단 등록",
+  "조직/프로젝트 확인",
+];
 
 export interface ModalProps {
   /** 다이얼로그 타이틀. 기본 "Server Security Check". */
@@ -191,7 +194,11 @@ export function Modal({
                     <Divider orientation="horizontal" />
                   </div>
                 )}
-                <StepColumn index={i + 1} label={label} active={i === activeStep} />
+                <StepColumn
+                  index={i + 1}
+                  label={label}
+                  active={i === activeStep}
+                />
               </div>
             ))}
           </div>
@@ -204,12 +211,11 @@ export function Modal({
           {/* noticeList */}
           <div className="flex flex-col">
             {notices.map((notice) => (
-              <div
-                key={notice}
-                className="flex min-h-32 items-center gap-5"
-              >
+              <div key={notice} className="flex min-h-32 items-center gap-5">
                 <NoticeIcon />
-                <p className="type-caption-base text-text-secondary">{notice}</p>
+                <p className="type-caption-base text-text-secondary">
+                  {notice}
+                </p>
               </div>
             ))}
           </div>

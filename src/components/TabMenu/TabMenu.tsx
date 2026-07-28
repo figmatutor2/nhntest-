@@ -35,7 +35,12 @@ export interface TabMenuProps {
   className?: string;
 }
 
-export function TabMenu({ items, activeIndex = 0, onChange, className }: TabMenuProps) {
+export function TabMenu({
+  items,
+  activeIndex = 0,
+  onChange,
+  className,
+}: TabMenuProps) {
   return (
     <div
       role="tablist"

@@ -26,7 +26,11 @@ export type LnbOrgItem = { icon: IconName; label: string; href?: string };
 /** 2depth 트리 항목. */
 export type LnbTwoDepthItem = { label: string; active?: boolean };
 /** 1depth 프로젝트 항목(펼치면 2depth 노출). */
-export type LnbProjectItem = { label: string; defaultExpanded?: boolean; items?: LnbTwoDepthItem[] };
+export type LnbProjectItem = {
+  label: string;
+  defaultExpanded?: boolean;
+  items?: LnbTwoDepthItem[];
+};
 
 type LnbNavigationProps = {
   /** Org 섹션 제목. */
@@ -66,7 +70,13 @@ const DEFAULT_PROJECT_ITEMS: LnbProjectItem[] = [
 
 function projectChildren(items?: LnbTwoDepthItem[]) {
   if (!items) return null;
-  return items.map((t, j) => <NaviMenuPrj2depth key={`${t.label}-${j}`} label={t.label} active={t.active} />);
+  return items.map((t, j) => (
+    <NaviMenuPrj2depth
+      key={`${t.label}-${j}`}
+      label={t.label}
+      active={t.active}
+    />
+  ));
 }
 
 export function LnbNavigation({
@@ -93,7 +103,12 @@ export function LnbNavigation({
       <div className="flex w-full flex-col pb-20">
         <NaviMenuOrgTitle>{orgTitle}</NaviMenuOrgTitle>
         {orgItems.map((item, i) => (
-          <NaviMenuOrgList key={`${item.label}-${i}`} icon={item.icon} label={item.label} href={item.href} />
+          <NaviMenuOrgList
+            key={`${item.label}-${i}`}
+            icon={item.icon}
+            label={item.label}
+            href={item.href}
+          />
         ))}
       </div>
 
@@ -104,12 +119,18 @@ export function LnbNavigation({
         <div className="flex w-full flex-1 flex-col">
           <NaviMenuOrgTitle>{projectTitle}</NaviMenuOrgTitle>
           {projectItems.map((p, i) => (
-            <NaviMenuPrj1depth key={`${p.label}-${i}`} label={p.label} defaultExpanded={p.defaultExpanded}>
+            <NaviMenuPrj1depth
+              key={`${p.label}-${i}`}
+              label={p.label}
+              defaultExpanded={p.defaultExpanded}
+            >
               {projectChildren(p.items)}
             </NaviMenuPrj1depth>
           ))}
         </div>
-        <NaviMenuPrj1depth label={footerLabel}>{projectChildren(footerItems)}</NaviMenuPrj1depth>
+        <NaviMenuPrj1depth label={footerLabel}>
+          {projectChildren(footerItems)}
+        </NaviMenuPrj1depth>
       </div>
     </nav>
   );

@@ -9,6 +9,7 @@ Figma 디자인을 토큰 기반 컴포넌트로 구현하는 표준 절차. 이
 에이전트를 결정적으로 호출**한다 — 직접 구현하지 말고 반드시 위임한다.
 
 ## 언제
+
 - Figma 링크(figma.com URL) 또는 노드 ID가 주어진 컴포넌트/화면 구현 요청.
 - Figma 참조가 없으면 이 스킬이 아니라 `/new-component`를 쓴다.
 
@@ -23,5 +24,6 @@ Figma 디자인을 토큰 기반 컴포넌트로 구현하는 표준 절차. 이
 4. **Evaluate** — 완료 선언 전 반드시 `/review-design`으로 검증 게이트를 통과시킨다.
 
 ## 완료 기준
+
 - 컴포넌트 + `*.stories.tsx`(autodocs + addon-designs Figma 링크) 존재.
 - 하드코딩 0건(hook 통과). `/review-design` 결과 PASS.

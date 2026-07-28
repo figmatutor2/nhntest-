@@ -1,25 +1,59 @@
-// App shell — 콘솔 페이지와 비밀번호 재확인 페이지를 상태 전환으로 렌더한다(라우터 미사용).
-// 노출 조건(기획문서 node 289-2654): 콘솔 계정 드롭다운 > [회원 정보] 선택 시 재확인 페이지로 전환.
-// 모든 시각 값은 NHN 디자인 토큰(src/tokens/)에서 온다.
-import { useState } from "react";
+// App shell — 외부 의존성 없는 경량 라우팅으로 페이지를 URL 경로에 매핑한다.
+//   /password-confirm → PasswordConfirmPage (비밀번호 재확인)
+//   /template         → DescriptionTemplatePage (화면 설계서 빈 템플릿)
+//   그 외             → ConsolePage (fallback)
+// 노출 조건(기획문서 node 289-2654): 콘솔 계정 드롭다운 > [회원 정보] 선택 시 재확인 페이지로 이동.
+// 모든 시각 값은 NHN 디자인 토큰(src/tokens/)에서 온다 — 이 파일은 배선만 담당한다.
+import { useEffect, useState } from "react";
 import { ConsolePage } from "./pages/ConsolePage";
 import { PasswordConfirmPage } from "./pages/PasswordConfirmPage";
+import { DescriptionTemplatePage } from "./pages/DescriptionTemplatePage";
 
-type View = "console" | "passwordConfirm";
+/** 라우트 경로 상수 — 경로 문자열 중복을 막는다. */
+const ROUTES = {
+  console: "/",
+  passwordConfirm: "/password-confirm",
+  template: "/template",
+} as const;
+
+/**
+ * 현재 pathname 을 구독하는 초경량 라우팅 훅(라이브러리 미사용).
+ * - navigate(to): history.pushState 로 URL 변경 + 리렌더
+ * - popstate(브라우저 뒤로/앞으로) 구독으로 히스토리 이동에도 동기화
+ * Vite dev/preview 는 SPA fallback 이 기본이라 URL 직접 진입·새로고침도 동작한다.
+ */
+function usePathname() {
+  const [pathname, setPathname] = useState(window.location.pathname);
+
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  function navigate(to: string) {
+    if (to === window.location.pathname) return;
+    window.history.pushState(null, "", to);
+    setPathname(to);
+  }
+
+  return { pathname, navigate };
+}
 
 export default function App() {
-  const [view, setView] = useState<View>("console");
+  const { pathname, navigate } = usePathname();
 
-  if (view === "passwordConfirm") {
+  if (pathname === ROUTES.template) {
+    return <DescriptionTemplatePage />;
+  }
+
+  if (pathname === ROUTES.passwordConfirm) {
     return (
       <PasswordConfirmPage
-        // 데모 판정 글루(라우터 콜백과 동일하게 호출부가 검증을 소유). 실서비스에선 서버 검증으로 교체.
+        // 데모 판정 글루(검증 소유는 호출부). 실서비스에선 서버 검증으로 교체.
         verifyPassword={(pw) => pw === "nhncloud"}
-        // 마이페이지 이동은 라우터 대신 콜백으로 열어둠 — 데모에선 콘솔로 복귀.
-        onConfirmSuccess={() => {
-          console.log("[PasswordConfirm] 재인증 성공 → 마이페이지 이동");
-          setView("console");
-        }}
+        // 설계서 02: 성공 → 마이페이지. 마이페이지 라우트가 아직 없어 콘솔로 복귀한다.
+        onConfirmSuccess={() => navigate(ROUTES.console)}
       />
     );
   }
@@ -27,7 +61,7 @@ export default function App() {
   return (
     <ConsolePage
       onAccountMenuSelect={(label) => {
-        if (label === "회원 정보") setView("passwordConfirm");
+        if (label === "회원 정보") navigate(ROUTES.passwordConfirm);
       }}
     />
   );

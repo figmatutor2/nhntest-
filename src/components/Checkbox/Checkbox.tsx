@@ -26,8 +26,10 @@
 
 import type { InputHTMLAttributes, ReactNode } from "react";
 
-export interface CheckboxProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
+export interface CheckboxProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "type" | "size"
+> {
   /** 위험(검증 실패) 스타일 — 보더를 caution 색으로. (Figma state=danger) */
   danger?: boolean;
   /** 체크박스 우측 라벨(선택). 지정 시 클릭 영역에 포함되어 label 이 연결된다. */
@@ -37,7 +39,12 @@ export interface CheckboxProps
 /** 체크 표시 — 흰색 체크(currentColor). 장식용(aria-hidden). 표시 여부는 래퍼가 제어. */
 function CheckMark() {
   return (
-    <svg viewBox="0 0 12 12" fill="none" aria-hidden className="size-11 text-static-white">
+    <svg
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden
+      className="size-11 text-static-white"
+    >
       <path
         d="M2.5 6.2 5 8.7 9.5 3.5"
         stroke="currentColor"
@@ -49,7 +56,13 @@ function CheckMark() {
   );
 }
 
-export function Checkbox({ danger = false, label, className, disabled, ...rest }: CheckboxProps) {
+export function Checkbox({
+  danger = false,
+  label,
+  className,
+  disabled,
+  ...rest
+}: CheckboxProps) {
   // 박스: 기본은 흰 배경 + border/default, danger 시 border/caution.
   // checked/disabled 는 peer 변형으로 네이티브 상태를 반영(소스 순서상 checked 가 우선).
   const box = [
@@ -71,7 +84,12 @@ export function Checkbox({ danger = false, label, className, disabled, ...rest }
         .filter(Boolean)
         .join(" ")}
     >
-      <input type="checkbox" disabled={disabled} className="peer sr-only" {...rest} />
+      <input
+        type="checkbox"
+        disabled={disabled}
+        className="peer sr-only"
+        {...rest}
+      />
       {/* 박스와 체크는 input 의 형제여야 peer-checked 가 도달한다(중첩 시 미적용). */}
       <span className={box} aria-hidden />
       <span className="pointer-events-none absolute left-0 top-1/2 grid size-15 -translate-y-1/2 place-items-center opacity-0 peer-checked:opacity-100">
