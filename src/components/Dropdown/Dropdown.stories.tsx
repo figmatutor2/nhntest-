@@ -75,3 +75,41 @@ export const States: Story = {
     </div>
   ),
 };
+
+const PROTOCOL_OPTIONS = ["ALL", "TCP", "UDP", "ICMP"];
+
+/**
+ * WithOptions — `options` 를 넘기면 선택 가능한 패널이 붙는다(비제어).
+ * 트리거를 클릭하거나 ArrowDown/Enter/Space 로 열고, ArrowUp/Down 이동 · Enter 선택 ·
+ * Escape 닫기 · 바깥 클릭 닫기로 조작한다.
+ * ※ 패널은 Figma 원본이 없어 AccountMenu·TopbarMenu 선례에서 유도한 시각이다(그림자 없음).
+ */
+export const WithOptions: Story = {
+  args: { label: "프로토콜 선택", options: PROTOCOL_OPTIONS },
+};
+
+/** Selected — 초기 선택값이 있는 상태. 트리거 레이블이 선택값으로 대체된다. */
+export const Selected: Story = {
+  args: { options: PROTOCOL_OPTIONS, defaultValue: "TCP" },
+};
+
+/**
+ * Opened — 패널이 열린 모습을 그대로 보기 위한 스토리.
+ * 마운트 직후 트리거를 눌러 패널을 펼친다(정적 스크린샷용).
+ */
+export const Opened: Story = {
+  args: { options: PROTOCOL_OPTIONS, defaultValue: "TCP" },
+  play: async ({ canvasElement }) => {
+    canvasElement.querySelector("button")?.click();
+  },
+};
+
+/**
+ * ManyOptions — 옵션이 많을 때. 패널은 max-h-180 을 넘기면 세로 스크롤된다.
+ */
+export const ManyOptions: Story = {
+  args: {
+    label: "포트",
+    options: ["20", "21", "22", "23", "25", "53", "80", "110", "443", "3389"],
+  },
+};

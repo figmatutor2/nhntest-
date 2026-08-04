@@ -141,11 +141,14 @@ export interface ConsolePageProps {
   onAccountMenuSelect?: (label: string) => void;
   /** 빈 상태 베리에이션 — 테이블 데이터 0건 화면(라우트 /emptystate). 기본 false. */
   empty?: boolean;
+  /** TableControls > [추가] 클릭 콜백. 라우팅 소유는 호출부(App) — 객체 생성 페이지로 이동한다. */
+  onAdd?: () => void;
 }
 
 export function ConsolePage({
   onAccountMenuSelect,
   empty = false,
+  onAdd,
 }: ConsolePageProps = {}) {
   // 상태 소유가 호출부인 파츠(TabMenu·TabBoxGroup)만 로컬 state 로 관리.
   const [tabIndex, setTabIndex] = useState(0);
@@ -226,6 +229,7 @@ export function ConsolePage({
           <div className="flex flex-col gap-8">
             <TableControls
               count={rows.length}
+              onAdd={onAdd}
               deleteDisabled={selectedIds.length === 0}
               searchValue={search}
               onSearchChange={(e) => setSearch(e.target.value)}

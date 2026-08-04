@@ -3,6 +3,7 @@
 //   /template         → DescriptionTemplatePage (화면 설계서 빈 템플릿)
 //   /modal            → ModalPage (Modal 다이얼로그 단독 표시)
 //   /emptystate       → ConsolePage(empty) — 테이블 0건 빈 상태 베리에이션
+//   /create           → CreateObjectPage (방화벽 객체 생성 폼)
 //   그 외             → ConsolePage (fallback)
 // 노출 조건(기획문서 node 289-2654): 콘솔 계정 드롭다운 > [회원 정보] 선택 시 재확인 페이지로 이동.
 // 모든 시각 값은 NHN 디자인 토큰(src/tokens/)에서 온다 — 이 파일은 배선만 담당한다.
@@ -11,6 +12,7 @@ import { ConsolePage } from "./pages/ConsolePage";
 import { PasswordConfirmPage } from "./pages/PasswordConfirmPage";
 import { DescriptionTemplatePage } from "./pages/DescriptionTemplatePage";
 import { ModalPage } from "./pages/ModalPage";
+import { CreateObjectPage } from "./pages/CreateObjectPage";
 
 /** 라우트 경로 상수 — 경로 문자열 중복을 막는다. */
 const ROUTES = {
@@ -19,6 +21,7 @@ const ROUTES = {
   template: "/template",
   modal: "/modal",
   emptyState: "/emptystate",
+  create: "/create",
 } as const;
 
 /**
@@ -61,6 +64,16 @@ export default function App() {
     return <ConsolePage empty />;
   }
 
+  if (pathname === ROUTES.create) {
+    // 취소·생성 완료 → 목록(콘솔)으로 복귀. 생성 자체(서버 반영)는 이 데모 범위 밖.
+    return (
+      <CreateObjectPage
+        onCancel={() => navigate(ROUTES.console)}
+        onCreated={() => navigate(ROUTES.console)}
+      />
+    );
+  }
+
   if (pathname === ROUTES.passwordConfirm) {
     return (
       <PasswordConfirmPage
@@ -77,6 +90,7 @@ export default function App() {
       onAccountMenuSelect={(label) => {
         if (label === "회원 정보") navigate(ROUTES.passwordConfirm);
       }}
+      onAdd={() => navigate(ROUTES.create)}
     />
   );
 }
